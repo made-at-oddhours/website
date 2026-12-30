@@ -1,0 +1,47 @@
+/* Local welcome screen, visible while the main app is initializing. */
+#camp-welcome{
+ position:fixed;inset:0;z-index:10000;visibility:visible;overflow-y:auto;
+ background:#1a1a1e;color:#e6e7e3;display:flex;justify-content:center;align-items:safe center;
+ padding:14px 14px 18px;scrollbar-width:thin;
+}
+#camp-welcome[hidden]{display:none!important}
+.welcome162-inner{width:min(100%,390px);margin:auto;display:flex;flex-direction:column;gap:0;min-width:0}
+.welcome162-scene{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:9px;image-rendering:auto;border:1px solid #34373e;background:#1f2533}
+.welcome162-copy{padding:15px 5px 2px}
+.welcome162-brand{display:flex;align-items:center;gap:8px;justify-content:flex-start;margin:0 0 10px;color:#edefea;font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:.04em;font-size:15px;line-height:1.4}
+.welcome162-brand img{flex:none;display:block;object-fit:contain;width:29px;height:29px}
+#camp-welcome h2{font-size:19px!important;font-weight:500;line-height:1.5;letter-spacing:0;margin:0 0 11px;color:#f0f0ed}
+#camp-welcome p{font-size:14px;line-height:1.7;font-weight:400;margin:0 0 12px;color:#c7c8cf}
+#camp-welcome #welcome162-fair{color:#b0dacd}
+#camp-welcome #welcome162-credit{color:#ddc49a;font-size:13px;margin-bottom:8px}
+.welcome162-source{display:flex;flex-direction:column;gap:2px;color:#a4a5ae;font-size:11.5px;line-height:1.55;margin-bottom:13px}
+.welcome162-source a{color:#b8dfd5;text-decoration:none;width:max-content;max-width:100%}
+.welcome162-source a:hover{text-decoration:underline}
+#welcome162-enter{display:block;min-height:39px;width:100%;border:1px solid #a1d8c9;border-radius:7px;background:#a5dfcd;color:#1e3430;font-size:14px;font-weight:500;padding:7px 10px;line-height:1.5}
+#welcome162-enter:disabled{background:#292b2f;color:#bcbfc1;border-color:#42454a;cursor:default}
+#welcome162-enter:focus-visible,.welcome162-source a:focus-visible{outline:2px solid #b8e8db;outline-offset:3px}
+@media(max-width:280px){#camp-welcome{padding:10px}.welcome162-copy{padding:11px 3px 2px}#camp-welcome h2{font-size:17px!important}#camp-welcome p{font-size:13px;line-height:1.65}}
+@media(max-height:500px){#camp-welcome{align-items:flex-start}.welcome162-inner{margin:0 auto}.welcome162-scene{max-height:185px;object-fit:contain;border:0}}
+
+/* An optically clean, pixel-sharp scene with a no-motion fallback. */
+.welcome163-scene{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:3/2;border-radius:9px;border:1px solid #34373e;background:#1f2533}
+.welcome163-scene .welcome162-scene,.welcome163-scene canvas{display:block;width:100%;height:100%;object-fit:contain;border:0;border-radius:0;image-rendering:pixelated;aspect-ratio:auto}
+.welcome163-scene canvas{position:absolute;inset:0}
+.welcome163-scene canvas[hidden]{display:none!important}
+.welcome163-line{display:block;max-width:100%;text-wrap:pretty;word-break:normal;overflow-wrap:normal;white-space:normal}
+#camp-welcome p{font-size:14px;line-height:1.7;margin:0 0 12px}
+#camp-welcome #welcome162-intro,#camp-welcome #welcome162-fair{font-weight:400}
+#camp-welcome #welcome162-credit{margin:0 0 10px}
+#main .dog-page .dog163-copy{margin:12px auto;max-width:100%;padding-inline:3px;line-height:1.65;font-weight:var(--camp-body-weight);font-size:var(--camp-body)!important;text-wrap:pretty;word-break:normal;overflow-wrap:normal}
+#main .dog-page .dog163-copy span{display:block;text-wrap:pretty}
+@media(max-width:280px){#camp-welcome p{font-size:13px;line-height:1.65}}
+@media(max-height:500px){.welcome163-scene{max-width:min(100%,277px);margin-inline:auto}.welcome163-scene .welcome162-scene{max-height:none}}
+/* Reduced motion is handled by the canvas controller: a single static frame. */
+/* Brand doubles as a discreet About / Welcome shortcut. */
+#welcome163-logo{cursor:pointer;border-radius:5px}
+#welcome163-logo:focus-visible{outline:1px solid #b8e8db;outline-offset:3px}
+
+/* Two forgotten red boxing gloves: original pixel prop, anchored to the dirt in both welcome modes. */
+.welcome163-scene .welcome215-gloves{position:absolute;left:68.75%;top:77.34375%;width:12.23958%;height:10.546875%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:2}
+
+.welcome163-scene .welcome216-gloves-left{position:absolute;left:18.75%;top:87.5%;width:12.23958%;height:10.546875%;object-fit:contain;image-rendering:pixelated;pointer-events:none;z-index:2}

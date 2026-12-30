@@ -1,0 +1,5 @@
+/* Only browser embedding adjustments. Native tool selectors reside in the original styles. */
+html,body{width:100%;height:100%;margin:0;overflow:hidden}body.full{max-width:none!important;min-width:0!important}#main{min-width:0;overscroll-behavior:auto}.brand{cursor:default!important}html[data-font-trial=prompt]{--trial-font:Prompt,"Segoe UI",sans-serif}
+
+/* A quiet visual press cue also works on phones without a vibration API. */
+@media(pointer:coarse){:is(button[data-g213-run],button[data-g150-key],button[data-r199-action="once"],button[data-r199-action="route"]):active:not(:disabled){filter:brightness(.83);box-shadow:inset 0 1px 3px #0004}}

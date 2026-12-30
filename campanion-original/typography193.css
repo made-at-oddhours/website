@@ -1,0 +1,305 @@
+/* CAMPANION typography system · v1.5.0
+   Shared by main shell and Boss Hunt, including Thai and English.
+   Page titles, section titles, card names, reading copy, captions, controls.
+   Keep number readouts, item tags, and miniature keyboard keys task-specific. */
+/* Authentic light weights. Shared file URL resolves these paths in both windows. */
+
+
+html[data-font-trial=noto]{--trial-font:NotoLightThai,Prompt,"Segoe UI",sans-serif}
+:root{
+ --camp-page-title:20px;
+ --camp-section-title:16px;
+ --camp-card-title:14px;
+ --camp-body:14px;
+ --camp-note:12px;
+ --camp-control:13px;
+ --camp-line:1.7;
+ --camp-title-line:1.45;
+ --camp-heading-weight:400;
+ --camp-card-weight:400;
+ --camp-question-weight:300;
+ --camp-body-weight:300;
+ --camp-note-weight:400;
+ --camp-control-weight:400;
+ --camp-hero-scale:1;
+ --camp-space:8px;
+}
+/* The original looped face only has true 400/500, so never synthesize Light. */
+html[data-font-trial=looped]{--camp-heading-weight:500;--camp-card-weight:400;--camp-question-weight:400;--camp-body-weight:400}
+html body:not(.boss-type193),html body.full{
+ font-size:var(--camp-body);
+ font-weight:var(--camp-body-weight);
+ --read:var(--camp-body);
+ --secondary:var(--camp-control);
+ --tiny:var(--camp-note);
+ --heading:var(--camp-page-title);
+ line-height:var(--camp-line);
+}
+#main{font-size:var(--camp-body);font-weight:var(--camp-body-weight);line-height:var(--camp-line);min-width:0}
+#main :is(p,li,dd,dt,label,summary){line-height:var(--camp-line);word-break:normal;overflow-wrap:break-word;min-width:0;letter-spacing:normal}
+#main :is(p,li,dd,dt){font-size:var(--camp-body);font-weight:var(--camp-body-weight)}
+#main p{margin-top:6px;margin-bottom:8px}
+#main :is(h2,h3,h4,h5){font-weight:var(--camp-heading-weight)!important;font-size:var(--camp-section-title);line-height:var(--camp-title-line);word-break:normal;overflow-wrap:break-word;letter-spacing:normal;margin-block:10px 6px}
+#main :is(small,.muted){font-size:var(--camp-note);font-weight:var(--camp-note-weight);line-height:1.65;word-break:normal;overflow-wrap:break-word;letter-spacing:normal}
+#main :is(input:not([type=checkbox]):not([type=range]),select,textarea){font-size:var(--camp-control)!important;font-weight:var(--camp-control-weight);line-height:1.55;max-width:100%;min-width:0}
+#main :is(.line,.meta-tabs,.lh-filters,.lh-subfilters,.lh-subgrid,.lh-rune-subgrid,.life-grid,.g172-tabs,.lh-actions,.g150-modes,.g150-presets) > button{
+ font-size:var(--camp-control)!important;font-weight:var(--camp-control-weight);line-height:1.5;min-width:0;white-space:normal;word-break:normal;overflow-wrap:break-word
+}
+/* Common page headers; Tonight retains its dedicated greeting banner. */
+#main .camp-page-heading,.boss-type193 .camp-page-heading{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:2px 0 4px;margin:0 0 12px;min-height:58px;min-width:0;max-width:100%;box-sizing:border-box;
+}
+#main .camp-page-copy,.boss-type193 .camp-page-copy{flex:1;min-width:0}
+html[data-font-trial] body #main .camp-page-heading .camp-page-title,
+#main .camp-page-heading .camp-page-title,.boss-type193 .camp-page-heading .camp-page-title{
+ display:block;font-size:var(--camp-page-title)!important;
+ font-weight:var(--camp-heading-weight)!important;line-height:var(--camp-title-line)!important;
+ letter-spacing:normal;margin:0!important;color:#f0f0ee;word-break:normal;overflow-wrap:break-word;
+}
+#main .camp-page-heading .camp-page-sub,.boss-type193 .camp-page-heading .camp-page-sub{
+ display:block;font-size:var(--camp-note)!important;line-height:1.65!important;font-weight:var(--camp-note-weight);
+ color:#b6b9bd;margin:3px 0 0!important;letter-spacing:normal;white-space:normal;word-break:normal;overflow-wrap:break-word;
+}
+/* Optical sizing: match the visible traveler, not the image canvas.
+   Approximately 52 CSS px from head to feet at standard width.
+   Loot's 140x96 scene uses the original traveler at native size and a separately
+   scaled dog/action area, so its character remains consistent with Guide. */
+#main .camp-page-heading{
+ min-height:72px;
+}
+#main .camp-page-heading :is(.camp-page-art,.life-traveler,.motion-art,.news-hero,.lh-hero,.g150-mascot){
+ --hero-w:66px;--hero-h:54px;
+ display:block;width:calc(var(--hero-w) * var(--camp-hero-scale))!important;height:calc(var(--hero-h) * var(--camp-hero-scale))!important;
+ flex:0 0 calc(var(--hero-w) * var(--camp-hero-scale))!important;max-width:none;min-width:0;
+ object-fit:contain;object-position:center;align-self:center;overflow:visible;
+ image-rendering:crisp-edges;image-rendering:pixelated;
+}
+#main .camp-page-heading .lh-hero{--hero-w:90px;--hero-h:62px}
+#main .camp-page-heading .news-hero{--hero-w:91px;--hero-h:64px}
+#main .camp-page-heading .life-traveler{--hero-w:71px;--hero-h:71px}
+#main .camp-page-heading .life-traveler[data-motion="fish"]{--hero-w:70px;--hero-h:70px}
+#main .camp-page-heading .life-traveler[data-motion="wood"]{--hero-w:64px;--hero-h:64px}
+#main .camp-page-heading .life-traveler[data-motion="farm"]{--hero-w:62px;--hero-h:62px}
+#main .camp-page-heading .life-traveler[data-motion="cook"]{--hero-w:58px;--hero-h:58px}
+#main .camp-page-heading .life-traveler[data-motion="forge"]{--hero-w:59px;--hero-h:59px}
+#main .camp-page-heading .life-traveler[data-motion="cave"]{--hero-w:64px;--hero-h:64px}
+#main .camp-page-heading .life-traveler[data-motion="orders"]{--hero-w:67px;--hero-h:67px}
+#main .camp-page-heading .g150-mascot{--hero-w:66px;--hero-h:54px}
+#main .camp-page-heading .g150-mascot img{
+ width:100%!important;height:100%!important;max-width:100%;
+ object-fit:contain;flex:none!important;image-rendering:crisp-edges;image-rendering:pixelated;
+}
+#main .camp-page-heading .camp-page-art img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:300px){
+ #main .camp-page-heading,.boss-type193 .camp-page-heading{gap:7px}
+}
+/* All header scenes scale together on narrow windows; never squeeze the wide
+   scenes independently. Text wraps into the remaining space. */
+@media(max-width:260px){:root{--camp-hero-scale:.92}}
+@media(max-width:210px){:root{--camp-hero-scale:.81}}
+/* Section labels and cards – take weight from role, not from individual page. */
+html[data-font-trial] body #main :is(h3,h4,.g151-group-label strong),#main :is(h3,h4,.g151-group-label strong){
+ font-size:var(--camp-section-title)!important;font-weight:var(--camp-heading-weight)!important;line-height:var(--camp-title-line)!important;
+}
+#main :is(.g150-section-title,.g151-title){margin-top:14px;margin-bottom:8px}
+#main :is(.g150-question>summary,.g172-section>h4,.g177-card strong,.g172-build-name,.g172-maphead strong,.g189-relic-head>strong,.g180-stone-head strong,.g192-star-info strong,.g180-element-title>strong,.g185-attack-head strong,.g178-trade strong,.g172-dungeons article strong,.g160-setting-head strong,.g150-keytitle,.life-row-head b,.lh-name-main,.news-highlight strong,.news-highlight b,.news-archive-card b,.news-season b,.news-highlights h4,.gear-slot>button,.meta-card strong,.meta-card b,.quest-heading,.task-copy>strong,.task-copy>b,.g150-browsername strong,.g150-preset-title strong,.g172-subheading,.lh-result-head,.lh-source>b,.lh-drop>b){
+ font-size:var(--camp-card-title)!important;font-weight:var(--camp-card-weight)!important;line-height:1.55!important;word-break:normal;overflow-wrap:break-word;
+}
+#main :is(.g150-question>summary,.g151-group>summary,.g150-hotkey-summary){min-height:40px;height:auto;white-space:normal;padding-top:8px;padding-bottom:8px}
+#main .guide150-page .g151-group-label small{font-size:var(--camp-note)!important;line-height:1.65!important;margin-top:3px}
+#main .guide150-page .g172-section>h4{font-size:var(--camp-section-title)!important;line-height:1.55!important;font-weight:var(--camp-heading-weight)!important;margin-top:14px}
+#main .guide150-page .g150-question>summary{font-weight:var(--camp-question-weight)!important}
+#main .guide150-page .g150-question>summary>span{line-height:1.6;word-break:normal;overflow-wrap:break-word}
+#main .guide150-page .g150-question .g150-answer{min-width:0}
+#main :is(.g177-intro,.g177-card p,.g172-list,.g172-point,.g172-rows>div,.g172-status>span,.g172-dungeons article p,.g173-cure-cards p,.g173-caution,.g160-general-row p,.g178-element-row p,.g180-element-copy p,.g185-expanded p,.g185-reaction-row p.g182-benefit,.g185-reaction-row p.g186-setup,.g178-taint-intro p,.g178-stack-note p,.g178-pro,.g178-con,.g180-effect,.g180-step-info>span,.g189-relic-rule,.g189-relic-guide .g180-effect,.g192-star-effect,.g192-star-info span,.g188-private p,.g188-rules span,.g188-device-lines,.g178-bonus>div>span,.g178-bonus>div>strong,.g150-list,.g150-lag p,.life-row p,.life-row li,.news-highlights p,.news-highlight p,.news-note-group li,.news-source .source-text,.meta-card p,.pack-relic-condition,.lh-detail p,.lh-detail li,.task-copy){
+ font-size:var(--camp-body)!important;font-weight:var(--camp-body-weight);line-height:var(--camp-line)!important;word-break:normal;overflow-wrap:break-word;
+}
+#main :is(.g172-note,.g172-advice,.g173-caption,.g150-note,.g150-afk-note,.g175-disclaimer,.g175-wiki,.g178-hint,.g178-unlocks,.g185-example-note,.g185-reaction-row p.g185-after,.g188-hint,.g150-browsername small,.g150-afk-preview figcaption,.g150-afk-autocheck,.g150-afk-preview>small,.g174-path small,.g177-status-row small,.g178-process span,.g182-formula-copy small,.g185-attack-head small,.g189-relic-note,.g189-relic-element,.g189-alias,.g189-relic-stats small,.g192-hint,.g192-flow small,.g192-rules small,.g192-budget-top span,.g180-stone-head small,.g180-current,.g177-card small,.g172-build-lane,.g172-mapmeta,.g172-evidence,.g172-skill small,.g172-status small,.g178-chance small,.news-version,.news-kicker,.gear-slot small,.gear-slot label,.lh-name small,.meta193-source small,.meta193-source p,.life-row-head small,.next-label143){
+ font-size:var(--camp-note)!important;font-weight:var(--camp-note-weight);line-height:1.65!important;word-break:normal;overflow-wrap:break-word;
+}
+#main .g189-alias{margin:0 0 12px!important;color:#bac4c0}
+#main .g189-relic-rule{margin:0 0 12px!important}
+#main .g189-relic-stats{gap:8px;margin:12px 0}
+#main .g189-relic-stats>div{padding:12px 7px;gap:6px}
+#main .g189-relic-head>strong{font-weight:var(--camp-card-weight)!important}
+#main .meta193-source{margin:0 0 12px;padding:10px 11px;border:1px solid #3a4042;border-radius:7px;background:#242729}
+#main .meta193-source p{margin:4px 0 0!important;color:#c4c9c9}
+#main .meta193-source small{display:block;color:#adb6b6}
+#main .meta-tabs{gap:6px;flex-wrap:wrap}
+#main .paperdoll .gear-slot>button{font-size:var(--camp-control)!important;line-height:1.5!important;min-height:42px;height:auto;white-space:normal;overflow-wrap:break-word}
+#main .gear-slot small{display:block;margin-bottom:3px}
+#main .gear-slot label{white-space:normal}
+#main .life-allow .life-head h2{font-size:24px!important;line-height:1.3!important;margin:2px 0 5px}
+#main .life-allow .life-head h2 small{font-size:var(--camp-note)!important}
+html[data-font-trial] body.tonight142 #main .growth-greeting h2{font-size:16px!important;line-height:1.6!important;font-weight:var(--camp-heading-weight)!important;overflow-wrap:break-word;word-break:normal}
+#main .growth-greeting>div>small:last-child{font-size:var(--camp-note)!important;line-height:1.65!important}
+#main .agenda-row{font-size:var(--camp-body);line-height:1.55}
+#main .agenda-row span,#main .task-copy{word-break:normal;overflow-wrap:break-word}
+#main :is(.lh-page,.news-page,.guide150-page){min-width:0}
+#main .news-page .news-latest h3{font-size:var(--camp-section-title)!important;line-height:1.55!important;word-break:normal;overflow-wrap:break-word}
+#main .news-page .news-highlights h4{font-size:var(--camp-card-title)!important;line-height:1.55!important}
+#main .guide150-page .g172-table{font-size:var(--camp-control);line-height:1.6;table-layout:auto}
+#main .guide150-page :is(.g172-field select,.g172-field input,.g178-cap-top select,.g180-relic-search input){font-size:var(--camp-control)!important;line-height:1.55!important}
+/* Keep sparse numeric columns and keyboard diagrams intact at very narrow widths. */
+#main .guide150-page :is(.g180-element-metrics,.g178-chance,.g192-star-count,.g192-budget-top strong,.g188-number>strong){font-variant-numeric:tabular-nums}
+#main .guide150-page .g180-effect{grid-template-columns:11px minmax(0,1fr);gap:5px}
+#main .guide150-page .g189-relic-guide .g180-effect{grid-template-columns:11px minmax(0,1fr);gap:5px}
+#main .guide150-page .g180-relic-copy,#main .guide150-page .g189-relic-head,#main .guide150-page .g192-star-info{min-width:0}
+#main .guide150-page .g192-star-effect{font-size:var(--camp-note)!important}
+#main .guide150-page .g192-star-info span{font-size:var(--camp-note)!important}
+#main .guide150-page .g192-heading{font-size:var(--camp-section-title)!important}
+#main .guide150-page .g188-path>span{font-size:var(--camp-note)!important;line-height:1.55!important;min-height:36px;display:grid;place-items:center}
+#main .guide150-page .g188-screen span{font-size:8px;line-height:1}
+#main .guide150-page .g150-key,.guide150-page .g150-key.wide{word-break:normal;overflow-wrap:normal}
+@media(max-width:280px){
+ #main .guide150-page .g189-relic-head{gap:3px 6px}
+ #main .guide150-page .g189-relic-element{flex-basis:auto}
+ #main .g189-relic-stats>div{padding:10px 4px}
+ #main .guide150-page .g192-star-main{flex-wrap:wrap}
+ #main .meta193-source{padding:8px}
+}
+/* Boss Hunt lives in a same-origin iframe: use the identical type scale in its document. */
+html body.boss-type193{font-size:var(--camp-body)!important;font-weight:var(--camp-body-weight);line-height:var(--camp-line)}
+.boss-type193 header{padding:2px 3px 0}
+.boss-type193 .top{display:block}
+.boss-type193 .identity.camp-page-heading{margin:0 0 12px;min-height:72px;padding:2px 0 4px}
+.boss-type193 .search{margin-top:0}
+.boss-type193 .search input{font-size:var(--camp-control)!important;font-weight:var(--camp-control-weight);line-height:1.55}
+.boss-type193 .bar,.boss-type193 footer,.boss-type193 .label,.boss-type193 .wiki,.boss-type193 .boss-title .lv,.boss-type193 .boss-title .wiki,.boss-type193 .relic-tip .tip-condition{font-size:var(--camp-note);line-height:1.65}
+.boss-type193 main{padding:9px 3px}
+.boss-type193 article{padding:11px 9px;min-width:0}
+.boss-type193 .boss-title h2{font-size:var(--camp-card-title);font-weight:var(--camp-heading-weight)!important;line-height:1.55;word-break:normal;overflow-wrap:break-word}
+.boss-type193 :is(.value,.maps,.relic-tip,.relic-tip .tip-gain,.relic-tip .tip-cost,.region-badge){font-size:var(--camp-body);font-weight:var(--camp-body-weight);line-height:var(--camp-line);word-break:normal;overflow-wrap:break-word;min-width:0}
+.boss-type193 .section{align-items:flex-start;gap:8px;margin-top:8px;padding-top:8px}
+.boss-type193 .headline{gap:7px}
+.boss-type193 .boss-portrait{width:42px;flex-basis:42px}
+.boss-type193 .boss-portrait .boss-sprite{width:42px;height:42px;object-fit:contain}
+.boss-type193 .label{width:44px;flex:none;white-space:normal}
+@media(max-width:280px){
+ .boss-type193 article{padding:9px 7px}
+ .boss-type193 .boss-portrait{width:32px;flex-basis:32px}
+ .boss-type193 .boss-portrait .boss-sprite{width:32px;height:32px}
+ .boss-type193 .headline .camp-pin{width:24px;min-width:24px;flex-basis:24px}
+ .boss-type193 .label{width:38px}
+}
+#main .guide150-page :is(.g150-modes button,.g150-presets button,.g150-mouse-key){font-size:var(--camp-control)!important;line-height:1.5!important;white-space:normal}
+#main .guide150-page :is(.g150-modes button,.g150-presets button){height:auto;min-height:30px;padding-block:5px}
+#main .guide150-page :is(.g172-gap>div,.g173-damage-row>div:first-child,.g172-status>span,.g178-trade-group>summary,.g185-pair b,.g172-skill,.g180-step-info>span){font-size:var(--camp-body)!important;line-height:1.65!important}
+#main .guide150-page :is(.g178-farm .g172-field>span,.g180-element-header,.g187-status-head,.g178-chance,.g180-element-metrics>span,.g185-pair small,.g180-step-info small,.g178-trade-group>summary small,.g180-budget>div:first-child>span){font-size:var(--camp-note)!important;line-height:1.55!important}
+
+/* Other title roles that are not semantic heading elements. */
+#main :is(.news-section-heading,.lh-result-head,.g150-browsername strong,.g150-preset-title strong,.g150-afk-shot-name,.g172-subheading,.g178-trade-group>summary,.g151-group>summary,.g150-hotkey-summary,.ui141-section>summary,.ui141-guide>summary,.guide140 summary){
+ font-weight:var(--camp-heading-weight)!important;
+}
+/* The global search is retired; retain a non-interactive empty value for legacy render decorators. */
+#search[type=hidden]{display:none!important}
+
+/* 1.4.99 · Readable scale: common navigation and content control roles.
+   Keep brand, compact data chips and the keyboard artwork at their intended sizes. */
+html[data-font-trial]:not([data-font-trial=original]) body #nav button,#nav button{
+ font-size:var(--camp-note)!important;font-weight:400!important;line-height:1.35;
+ min-height:50px;height:auto;min-width:0;white-space:normal;overflow-wrap:normal;padding-block:6px;
+}
+#nav button span{max-width:100%;min-width:0;white-space:normal;text-align:center;overflow-wrap:break-word}
+#main :is(button,.lh-actions a){font-family:inherit}
+#main :is(.lh-category,.lh-subgrid button,.lh-actions button,.lh-actions a,.g160-setting-action,.g177-jump,.g172-tab,.meta-tabs button,.life-grid button){
+ font-size:var(--camp-control)!important;font-weight:var(--camp-control-weight);line-height:1.5;
+ white-space:normal;overflow-wrap:break-word;height:auto;min-width:0;
+}
+#main :is(.news-section-heading,.g172-subheading){font-size:var(--camp-section-title)!important;line-height:var(--camp-title-line)!important;font-weight:var(--camp-heading-weight)!important}
+#main :is(.news-full>summary,.news-season-card>summary,.news-source>summary,.lh-compare>summary,.g178-trade-group>summary,.g150-hotkey-summary,.g151-group>summary){
+ white-space:normal;min-width:0;height:auto;overflow-wrap:break-word;
+}
+#main :is(.news-full>summary,.news-season-card>summary,.news-source>summary,.lh-compare>summary,.g178-trade-group>summary){font-size:var(--camp-card-title)!important;font-weight:var(--camp-card-weight)!important;line-height:1.55}
+#main :is(.g150-browsername small,.g150-afk-preview figcaption,.g150-afk-autocheck,.g150-afk-preview>small,.g174-path small,.g177-status-row small,.g178-process span,.g182-formula-copy small,.g185-attack-head small){
+ font-size:var(--camp-note)!important;line-height:1.65!important;overflow-wrap:break-word;
+}
+#main .life-week button{font-size:var(--camp-note)!important;line-height:1.45;height:auto;min-width:0;white-space:normal}
+#main :is(.lh-row>summary,.news-archive-card>summary,.news-season>summary,.agenda-row,.task-copy,.g150-keydetail,.g160-general-row,.g188-device-lines,.g192-star-main){
+ min-width:0;min-height:0;height:auto;white-space:normal;overflow-wrap:break-word;
+}
+#main .lh-row>summary{min-height:56px}
+#main .news-page :is(.news-archive-card>summary,.news-season>summary){min-height:55px}
+#main .g150-keydetail{min-height:52px}
+#main .growth-greeting .camp-clock149{white-space:normal!important;overflow-wrap:break-word}
+#main .camp-page-sub{line-height:1.65!important}
+@media(max-width:280px){
+ #nav button{padding-inline:2px}
+ #main .g189-relic-head,#main .news-full>summary{flex-wrap:wrap}
+ #main .life-grid button{min-width:0}
+}
+
+/* Weight hierarchy: regular headings, light questions and long reading text.
+   Smaller captions remain regular so the strokes stay readable. */
+html[data-font-trial] body{font-synthesis:none}
+#main .guide150-page .g151-group-label strong{
+ font-size:var(--camp-section-title)!important;font-weight:var(--camp-heading-weight)!important;line-height:1.5!important;
+}
+#main .guide150-page .g151-group-content .g150-question>summary,
+#main .guide150-page .g151-group-content .g150-question>summary>span{
+ font-size:var(--camp-card-title)!important;font-weight:var(--camp-question-weight)!important;line-height:1.65!important;
+}
+#main .guide150-page .g150-question>summary{padding-block:10px}
+#main .guide150-page .g151-group>summary{padding-block:12px}
+#main .guide150-page .g150-answer{font-weight:var(--camp-body-weight);line-height:var(--camp-line)}
+#main .guide150-page .g150-answer :is(p,li,dd,dt){font-weight:var(--camp-body-weight)}
+#main :is(.lh-name-main,.news-highlight b,.meta-card b,.life-row-head b,.task-copy>b){font-weight:var(--camp-card-weight)!important}
+.boss-type193 .label,.boss-type193 .boss-title .wiki,.boss-type193 .bar{font-weight:var(--camp-note-weight)}
+.boss-type193 .maps{padding-inline-start:16px}
+.boss-type193 .maps li{font-weight:var(--camp-body-weight);line-height:1.7}
+.boss-type193 .maps li+li{margin-top:4px}
+.boss-type193 .value:is(.relic-chip,.region-badge,.element-badge){font-weight:var(--camp-body-weight);font-size:var(--camp-body);line-height:1.7}
+.boss-type193 .boss-title .lv{font-weight:500}
+.boss-type193 .headline{margin-bottom:2px}
+/* Small uppercase labels: center the ink, not just the font's line box.
+   Fixed 20 px capsule, 9 px type, 8 px horizontal breathing room.
+   One extra pixel above the line compensates Arial's optical cap-height offset. */
+#main .lh-page .lh-keys{gap:5px 4px;margin-top:4px;align-items:center;align-content:flex-start}
+html[data-font-trial]:not([data-font-trial=original]) body #main .lh-page .lh-keys .lh-key,
+#main .lh-page .lh-keys .lh-key{
+ font-family:Arial,"Segoe UI",sans-serif!important;font-size:9px!important;font-weight:400!important;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;text-align:center;box-sizing:border-box;
+ line-height:10px!important;letter-spacing:.10px!important;height:20px;min-height:20px;min-width:29px;
+ padding:1px 8px 0;white-space:nowrap;border-radius:999px;
+}
+
+/* Quiet temporary landing page; navigation and all other pages stay intact. */
+#main .meta157-soon{display:grid;place-items:center;min-height:144px;padding:22px 12px;border:1px solid #3b4441;background:#222729;border-radius:7px;text-align:center;}
+#main .meta157-soon h3{font-size:var(--camp-section-title)!important;line-height:1.5!important;font-weight:var(--camp-heading-weight)!important;color:#aee0d1;margin:0!important;}
+
+/* Tonight: heading hierarchy and optically aligned weekly stamps. */
+body.tonight142 #main .quest-heading{font-weight:500!important;letter-spacing:.16px}
+body.tonight142 #main .planner-tasks .task-copy>b{font-weight:400!important}
+body.tonight142 #main .planner-tasks .task-copy>small{font-weight:300!important}
+#main .life-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:stretch}
+#main .life-week button{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-width:0;width:100%;height:44px;padding:4px 1px;white-space:nowrap;line-height:1.15}
+#main .life-week-day,#main .life-week-status{display:block;text-align:center;white-space:nowrap;line-height:1.15}
+#main .life-week-status{font-size:12px;line-height:1.1}
+#main .meta157-soon{border:0!important;background:transparent!important;box-shadow:none!important}
+
+/* Custom uses the same heading system as Login / Earning / Before Bed, even with no tasks. */
+body.tonight142 #main .custom149-section>.quest-heading{
+ display:flex;align-items:center;gap:10px;min-height:28px;line-height:1.5;
+}
+body.tonight142 #main .custom149-section>.quest-heading>.custom149-symbol{
+ display:block;flex:0 0 28px;width:28px;height:28px;align-self:center;
+}
+body.tonight142 #main .custom149-section>.custom149-controls{
+ display:flex;align-items:center;gap:6px;margin:6px 0 0;min-width:0;
+}
+body.tonight142 #main .custom149-controls>#custom{flex:1;min-width:0;width:auto}
+body.tonight142 #main .custom149-controls>#add{flex:0 0 auto;white-space:nowrap}
+
+
+/* A quiet icon-only toggle, on the same row as the test hint. */
+#main .g150-test-line{display:flex;align-items:center;justify-content:center;gap:3px;margin:2px 0 0;min-width:0}
+#main .g150-test-line .g150-key-sound{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;min-height:28px;padding:0;border:0;background:transparent;box-shadow:none;border-radius:5px;color:#9a9fa4;cursor:pointer}
+#main .g150-test-line .g150-key-sound svg{display:block;width:17px;height:17px;flex:0 0 17px}
+#main .g150-test-line .g150-key-sound[aria-pressed=true]{color:#a0daca}
+#main .g150-test-line .g150-key-sound:hover{background:#ffffff0d}
+#main .g150-test-line .g150-key-sound:focus-visible{outline:1px solid #a0daca;outline-offset:0}
+#main .guide150-page .g150-test-line+.g150-mousebar{margin-top:3px}
+
+/* Compact pet mode entry; no sprite or animation is loaded here. */
+.sizes #pet-mode-toggle{width:27px;height:32px;display:grid;place-items:center;border:0;background:transparent;color:inherit;padding:0;flex:none}.sizes #pet-mode-toggle svg{width:15px;height:15px;opacity:.8}.sizes #pet-mode-toggle:hover{color:var(--accent,#a5dfcd)}
