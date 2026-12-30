@@ -1,0 +1,11 @@
+# ODD HOURS — Cloudflare Pages production binding
+# Preserve the existing root-based website and runtime date.
+name = "by-oddhours"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-30"
+
+# Only production visitors contribute to the existing Hooman database.
+[[env.production.d1_databases]]
+binding = "HOOMAN_DB"
+database_name = "oddhours-visitors"
+database_id = "bddf68ae-59f4-4c03-af73-e047cf0bd11d"
