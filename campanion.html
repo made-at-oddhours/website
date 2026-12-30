@@ -21,93 +21,81 @@
   <meta name="twitter:image:alt" content="ODD HOURS. Made outside the usual hours. A pixel art studio desk under a midnight sky.">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('odd-hours-theme')||'dark'}catch(e){};try{const r=JSON.parse(sessionStorage.getItem('odd-route')||'null');if(r&&r.path===location.pathname&&Date.now()-r.time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('route-arriving');document.documentElement.dataset.routeTone=r.tone}}catch(e){}</script>
   <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1-preview8"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1-preview9"><style id="campanion-release-styles">
-/* Download-card details only: keep the original artwork, card and primary button. */
+/* Shared ODD HOURS typography and outline-button language.
+   Only the download card is changed; routing, artwork and tools are unchanged. */
+#downloads #campanion-release-version {
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  line-height: 1.5 !important;
+  color: var(--muted);
+}
 #downloads .download-release-meta {
   display: grid;
   justify-items: center;
-  gap: 7px;
-  min-width: 0;
+  gap: 10px;
+  width: 100%;
   max-width: 100%;
+  min-width: 0;
 }
 #downloads .download-release-info {
   display: grid;
+  gap: 3px;
   justify-items: center;
-  gap: 2px;
+  width: 100%;
   max-width: 100%;
-  font-size: 10.5px;
-  line-height: 1.4;
   color: var(--muted);
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
   text-align: center;
 }
 #downloads .download-release-info [hidden] { display: none; }
 #downloads .download-release-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 0 4px;
-  max-width: 100%;
-  text-align: center;
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;
+  column-gap:4px;row-gap:0;max-width:100%;
 }
-#downloads .download-release-type,
-#downloads #campanion-release-date { white-space: normal; }
-
-#downloads .download-release-type {
-  font: 10px/1.35 ui-monospace,Consolas,monospace;
-  letter-spacing: .04em;
-  color: var(--muted);
+#downloads .download-release-info .download-release-type,
+#downloads .download-release-info #campanion-release-date,
+#downloads .download-release-info .download-game-patch {
+  font-family: inherit !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: normal !important;
+  color: var(--muted) !important;
+  opacity: 1;
 }
-#downloads #campanion-release-date {
-  font-weight: 500;
-  color: var(--ink);
-  overflow-wrap: anywhere;
+#downloads .download-release-info #campanion-release-date {white-space:normal;}
+#downloads #campanion-patch-link.outline-button {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:176px;max-width:100%;min-height:38px;height:auto;box-sizing:border-box;
+  padding:8px 10px;margin-top:0;
+  border:1px solid var(--control-line,var(--line)) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:var(--ink) !important;
+  font-family:inherit !important;font-size:13px !important;
+  font-weight:400 !important;line-height:1.5 !important;letter-spacing:normal !important;
+  text-decoration:none;text-align:center;white-space:normal;
+  transition:background .2s,color .2s,border-color .2s;
 }
-#downloads .download-game-patch { font-size:10px; opacity:.88; }
-#downloads .download-release-meta .download-addons {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  max-width: 100%;
-  padding: 4px 8px;
-  margin-top: 0;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-size: 10px;
-  line-height: 1.4;
-  text-decoration: none;
-  text-align: center;
-  color: var(--muted);
-  background: transparent;
+#downloads #campanion-patch-link.outline-button:is(:hover,:focus-visible) {
+  background:var(--soft) !important;
+  border-color:var(--ink) !important;
+  color:var(--ink) !important;
 }
-#downloads .download-release-meta .download-addons[data-status="available"] {
-  border-color: #56595c;
-  color: #c8c9cb;
-  background: #303234;
-}
-#downloads .download-addons[data-status="available"]:is(:hover,:focus-visible) {
-  background: #3a3d40;
-  border-color: #86898c;
-  color: #eeeef0;
-}
-[data-theme=light] #downloads .download-release-meta .download-addons[data-status="available"] {
-  background: #e7e7e7;
-  border-color: #b3b3b3;
-  color: #4a4a4a;
-}
-[data-theme=light] #downloads .download-addons[data-status="available"]:is(:hover,:focus-visible) {
-  background: #dadada;
-  color: #292929;
-  border-color: #8d8d8d;
-}
-/* Keep desktop proportions; only allow more room at narrower widths. */
+#downloads #campanion-patch-link.outline-button:focus-visible {outline:1px solid var(--ink);outline-offset:3px}
 @media(max-width:960px) {
-  #downloads .case-download-panel { min-height: 290px; }
+  #downloads .case-download-panel { min-height:310px; }
 }
 @media(max-width:640px) {
-  #downloads .case-download-panel { min-height: 260px; }
-  #downloads .download-release-info { font-size: 10px; }
-  #downloads .download-release-meta { gap: 5px; }
+  #downloads .case-download-panel { min-height:300px; }
+  #downloads .download-release-meta { gap:8px; }
+  #downloads #campanion-patch-link.outline-button { width:176px;min-height:36px;font-size:12px !important; }
 }
 </style>
 </head>
@@ -184,7 +172,7 @@
             </div>
             <span class="download-game-patch" id="campanion-game-patch">Night Camp v0.3.159</span>
           </div>
-          <a class="download-addons" id="campanion-patch-link" href="https://github.com/made-at-oddhours/campanion/releases/latest" target="_blank" rel="noopener noreferrer" title="For existing installations" data-status="available">Already installed? Update</a>
+          <a class="outline-button download-addons" id="campanion-patch-link" href="https://github.com/made-at-oddhours/campanion/releases/latest" target="_blank" rel="noopener noreferrer" title="For existing installations" data-status="available">Already installed? Update</a>
         </div>
       </div><figcaption><strong>CAMPANION</strong><span>Download the extension</span></figcaption></figure>
     </div>
