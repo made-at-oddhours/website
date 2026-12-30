@@ -89,13 +89,128 @@
   color:var(--ink) !important;
 }
 #downloads #campanion-patch-link.outline-button:focus-visible {outline:1px solid var(--ink);outline-offset:3px}
+/* Gallery: a shared card frame and dimensions at every viewport width. */
+#experience .case-screens { --gallery-panel-height:clamp(320px,31vw,385px); }
+#experience .case-screens > figure { min-width:0; }
+#experience .case-shot-image,
+#downloads .case-download-panel {
+  width:100%;min-width:0;min-height:0;
+  height:var(--gallery-panel-height);box-sizing:border-box;
+}
+/* Match the still gallery specimens exactly in Midnight mode.
+   The existing Pink Sky light-mode treatment is left intact. */
+:root[data-theme=dark] #downloads .case-download-panel {
+  background:#202022;border-color:#5e5d5a;
+}
+#downloads .download-pet-group,
+#downloads .download-release-meta,
+#downloads .download-release-info { min-width:0; }
+#downloads #campanion-patch-link.outline-button {
+  width:100%;max-width:176px;min-width:0;
+  box-sizing:border-box;white-space:normal;
+  overflow-wrap:anywhere;
+}
 @media(max-width:960px) {
-  #downloads .case-download-panel { min-height:310px; }
+  #experience .case-screens { --gallery-panel-height:clamp(310px,38vw,365px); }
+}
+/* A generous desktop frame, with room for the release information and logo. */
+@media(min-width:1121px) {
+  #downloads .case-download-panel {
+    display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+    align-items:center;justify-items:center;
+    padding:14px 12px 16px;gap:8px;
+  }
+  #downloads .download-identity {
+    align-self:stretch;padding:12px 0 0;gap:7px;
+  }
+  #downloads .download-logo {
+    width:clamp(58px,5.5vw,76px);height:clamp(58px,5.5vw,76px);
+  }
+  #downloads .download-pet-group { padding-top:52px; }
+  #downloads .download-pet { top:0;height:54px; }
+  #downloads .download-pet-atlas {
+    transform:translateX(-50%) scale(.84);transform-origin:center bottom;
+  }
+  #downloads .download-release-meta { gap:8px; }
+  #downloads .download-release-info { overflow-wrap:anywhere; }
+}
+/* Keep the content comfortably inside the shared frame on narrow desktop/tablet. */
+@media(min-width:641px) and (max-width:1120px) {
+  #downloads .case-download-panel {
+    display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+    align-items:center;justify-items:center;
+    padding:12px 10px;gap:7px;
+  }
+  #downloads .download-identity {
+    align-self:stretch;padding:10px 0 0;gap:5px;
+  }
+  #downloads .download-logo { width:52px;height:52px; }
+  #downloads .download-pet-group { padding-top:46px; }
+  #downloads .download-pet { top:0;height:48px; }
+  #downloads .download-pet-atlas {
+    transform:translateX(-50%) scale(.8);transform-origin:center bottom;
+  }
+  #downloads .download-release-meta { gap:6px; }
+  #downloads .download-release-info { gap:2px;overflow-wrap:anywhere; }
+  #downloads .download-release-line {
+    flex-direction:column;align-items:center;
+  }
+  #downloads .download-release-info .download-release-type,
+  #downloads .download-release-info #campanion-release-date,
+  #downloads .download-release-info .download-game-patch {
+    max-width:100%;white-space:normal;
+    font-size:11px!important;line-height:1.35!important;
+  }
+  #downloads #campanion-patch-link.outline-button {
+    min-height:34px;padding:6px 5px;
+    font-size:11px!important;line-height:1.35!important;
+  }
 }
 @media(max-width:640px) {
-  #downloads .case-download-panel { min-height:300px; }
-  #downloads .download-release-meta { gap:8px; }
-  #downloads #campanion-patch-link.outline-button { width:176px;min-height:36px;font-size:12px !important; }
+  #experience .case-screens { --gallery-panel-height: clamp(300px,76vw,340px); }
+  #downloads .case-download-panel {
+    display:grid;grid-template-rows:minmax(0,1fr) auto auto;
+    align-items:center;justify-items:center;
+    gap:6px;padding:10px 8px;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  }
+  #downloads .download-identity {
+    width:100%;min-width:0;align-self:stretch;
+    padding:clamp(8px,3.6vw,16px) 0 0;gap:4px;
+  }
+  #downloads .download-logo { width:42px;height:42px; }
+  #downloads #campanion-release-version { font-size:11px!important;line-height:1.35!important; }
+  #downloads .download-pet-group { width:100%;max-width:100%;padding-top:42px;margin:0; }
+  #downloads .download-pet { top:0;width:64px;height:44px; }
+  #downloads .download-pet img { width:50px; }
+  #downloads .download-pet-atlas {
+    transform:translateX(-50%) scale(.75);transform-origin:center bottom;
+  }
+  #downloads .download-main,
+  #downloads #campanion-patch-link.outline-button {
+    width:100%;max-width:100%;min-width:0;
+    box-sizing:border-box;text-align:center;
+  }
+  #downloads .download-main { min-height:38px;padding:6px 5px;gap:6px; }
+  #downloads .download-release-meta { gap:6px; }
+  #downloads .download-release-info {
+    gap:2px;overflow-wrap:anywhere;
+    font-size:11px!important;line-height:1.35!important;
+  }
+  #downloads .download-release-line {
+    flex-direction:column;align-items:center;max-width:100%;min-width:0;
+  }
+  #downloads .download-release-info .download-release-type,
+  #downloads .download-release-info #campanion-release-date,
+  #downloads .download-release-info .download-game-patch {
+    max-width:100%;white-space:normal;
+    font-size:11px!important;line-height:1.35!important;
+  }
+  #downloads #campanion-patch-link.outline-button {
+    min-height:34px;padding:6px 5px;
+    white-space:normal;overflow-wrap:anywhere;
+    font-size:11px!important;line-height:1.35!important;
+  }
 }
 </style>
 </head>
