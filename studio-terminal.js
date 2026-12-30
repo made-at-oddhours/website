@@ -3,7 +3,7 @@
  const terminal=document.getElementById('studioTerminal');if(!terminal)return;
  const code=document.getElementById('terminalCode'),editor=document.getElementById('terminalEditor'),output=document.getElementById('terminalOutput'),result=document.getElementById('terminalResult'),floor=document.getElementById('terminalFloor'),run=document.getElementById('terminalRun'),label=document.getElementById('runLabel');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),th=document.documentElement.lang==='th';
- const lead=th?'สิ่งดีๆ อาจเกิดขึ้น':'Good things can happen ',ending=th?'ระหว่างงม':'while figuring things out';
+ const lead=th?'สิ่งดี ๆ อาจเกิดขึ้น ':'Good things can happen ',ending=th?'ระหว่างงม':'while figuring things out';
  const thought=lead+ending,words=th?'อย่า จำกัด ตัวเอง ไว้ ใน กรอบ จง ใช้ เวลา เพื่อ ทำ ใน สิ่ง ที่ อยาก ทำ'.split(' '):'Don’t limit yourself Use your time to do what you want to do'.split(' ');
  const prefix='const thought = "',draft=th?'ต้องรู้คำตอบก่อน':'Know the answer first';
  const source=prefix+thought+'";\nconst limits = "'+words.join(' ')+'".split(" ");\nconsole.log(thought);\nlimits.forEach(word => drop(word));';
@@ -56,12 +56,13 @@
     if(gen!==generation||serial!==bootSerial){resolve();return}
     const p=Math.min(1,(now-start)/290),fade=Math.sin(Math.PI*p),step=Math.floor(p*8);
     ctx.clearRect(0,0,w,h);ctx.font='9px ui-monospace,Consolas,monospace';ctx.textBaseline='top';
+    const light=document.documentElement.dataset.theme==='light';
     const rand=(x,y)=>{let a=Math.imul(x+29,374761393)^Math.imul(y+47,668265263)^Math.imul(step+3,2246822519);a=Math.imul(a^(a>>>13),1274126177);return((a^(a>>>16))>>>0)/4294967296};
     for(let y=5;y<h-4;y+=10){
      const band=rand(1,y);if(band>.72)continue;
      for(let x=7;x<w-6;x+=6){
       const n=rand(x,y);if(n>.45+fade*.25)continue;
-      ctx.fillStyle=n<.085?'#9bb2a5':n<.16?'#98a9d3':'#d2d7d0';
+      ctx.fillStyle=light?(n<.085?'#65775c':n<.16?'#9b441c':'#383d33'):(n<.085?'#9bb2a5':n<.16?'#98a9d3':'#d2d7d0');
       ctx.globalAlpha=fade*(n<.085?.52:.16+band*.28);
       if(n<.045)ctx.fillRect(x,y+2,Math.min(12,w-x-5),6);
       else ctx.fillText(glyphs[Math.floor(rand(y,x)*glyphs.length)],x+(band>.58?5:0),y);

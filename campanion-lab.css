@@ -224,3 +224,119 @@ body.case-shot-open{overflow:hidden}
 @media screen and (max-width:640px){.case-download figcaption{font-size:12px}.case-download figcaption strong{font-size:14px}}
 /* Optical medium weight without replacing the original Latin typeface. */
 .case-heading h1{-webkit-text-stroke:.6px currentColor}
+
+/* Preview 3: original forest icon above, interactive pet and download below. */
+.case-download-panel{justify-content:flex-start;gap:11px;padding:clamp(20px,3vw,42px) 12px clamp(20px,2.75vw,37px)}
+.download-logo{width:76px;height:76px;border-radius:9px;image-rendering:pixelated;flex:none}
+.download-version{margin-top:0}
+.download-pet-group{margin-top:auto}
+.download-addons{margin-top:0}
+@media(max-width:960px){.download-logo{width:64px;height:64px}.case-download-panel{padding-block:25px}}
+@media(max-width:640px){
+ .case-download-panel{padding:12px 8px 14px;gap:5px}
+ .download-logo{width:44px;height:44px;border-radius:6px}
+ .download-pet-group{padding-top:59px}
+}
+
+/* Center the icon and version together in the breathing space above the pet. */
+.case-download-panel{gap:11px;padding:20px 12px clamp(20px,2.75vw,37px)}
+.download-identity{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:11px;width:100%;padding-bottom:10px}
+.download-pet-group{margin-top:0;flex:none}
+.download-addons{flex:none}
+.download-pet-group[data-pose=bark] .download-pet-atlas{animation-iteration-count:3}
+.download-woof{inset:0;transform:none;pointer-events:none}
+.download-woof i,.download-woof b{position:absolute;font:600 10px/1.2 ui-monospace,Consolas,monospace;font-style:normal;white-space:nowrap;color:var(--ink);opacity:0;animation:woof-print 2050ms steps(5,end) both;--r:0deg}
+.download-woof i:nth-child(1){top:5px;right:-19px;--r:8deg;animation-delay:0ms}
+.download-woof i:nth-child(2){top:-12px;left:-21px;--r:-10deg;animation-delay:160ms}
+.download-woof i:nth-child(3){top:-30px;right:3px;--r:5deg;animation-delay:340ms}
+.download-woof b{top:-12px;right:-27px;font-weight:400;font-size:12px;--r:12deg;animation-delay:300ms}
+@keyframes woof-print{0%{opacity:0;transform:translateY(7px) rotate(var(--r)) scale(.8)}18%,66%{opacity:1;transform:translateY(0) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translateY(-8px) rotate(var(--r))}}
+@media(max-width:960px){.case-download-panel{padding-block:15px 20px;gap:8px}.download-identity{padding-bottom:7px;gap:8px}}
+@media(max-width:640px){.case-download-panel{height:clamp(235px,62vw,325px);padding:10px 8px 14px;gap:5px}.download-identity{gap:6px;padding-bottom:5px}.download-pet-group{padding-top:59px}.download-woof i,.download-woof b{font-size:9px}.download-woof i:nth-child(1){right:-12px}.download-woof i:nth-child(2){left:-16px}.download-woof b{right:-17px}}
+@media(prefers-reduced-motion:reduce){.download-woof i,.download-woof b{animation:none}}
+.download-pet-group[data-pose=bark] .download-pet-atlas{animation-iteration-count:4}
+
+/* Warm sunset accent is reserved for light mode; Night Camp mint stays at night. */
+:root[data-theme=light] .download-main{background:#d0784b;color:#24211e;border-color:#d0784b}
+:root[data-theme=light] .download-main:is(:hover,:focus-visible){background:#e29b70;color:#24211e;border-color:#d0784b}
+:root[data-theme=light] .native-tabs button:nth-child(n)[aria-selected=true]{background:#c67b53;color:#221b17}
+:root[data-theme=light] .native-tabs button:nth-child(n)[aria-selected=true] :is(strong,span,b,small){color:inherit}
+:root[data-theme=light] .native-tabs button:focus-visible{outline-color:#a25d3c}
+.download-identity{padding-top:24px;padding-bottom:0}
+@media(max-width:960px){.download-identity{padding-top:12px}}
+@media(max-width:640px){.download-identity{padding-top:4px}}
+.lab-intro p{justify-self:end;text-align:right;max-width:none}
+@media(max-width:750px){.lab-intro p{justify-self:end;text-align:right}}
+/* Pixel cassette deck, built to match the studio window palette. */
+.cassette-player{max-width:365px;margin-top:18px;padding:11px 0 8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cassette-top{display:grid;grid-template-columns:minmax(100px,156px) minmax(0,1fr);gap:16px;align-items:center}
+.cassette-toggle{position:relative;display:block;min-width:0;border:0;padding:0;background:transparent;cursor:pointer}
+.cassette-toggle canvas{display:block;width:100%;height:auto;image-rendering:pixelated;transition:transform .15s steps(3,end)}
+.cassette-toggle:hover canvas{transform:translateY(-3px)}
+.cassette-toggle:active canvas{transform:translateY(2px)}
+.cassette-toggle:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.cassette-play-icon{display:grid;place-items:center;position:absolute;right:4px;bottom:7px;width:23px;height:23px;background:var(--bg);border:1px solid var(--line);color:var(--ink);font:11px/1 ui-monospace,monospace}
+.cassette-track{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cassette-track strong{font-size:18px;line-height:1.2;font-weight:500}
+.cassette-track>span{font:10px/1.3 ui-monospace,Consolas,monospace;color:var(--muted)}
+.cassette-track #cassetteWave{width:112px;max-width:100%;height:22px;image-rendering:pixelated}
+.cassette-state{min-height:13px;white-space:normal}
+.cassette-player[data-state=playing] .cassette-state,.cassette-player[data-state=starting] .cassette-state{color:var(--ink)}
+.cassette-progress{display:grid;grid-template-columns:30px 1fr 32px;gap:8px;align-items:center;font:10px/1.2 ui-monospace,monospace;color:var(--muted)}
+.cassette-progress>span:last-child{text-align:right}
+.cassette-progress input{width:100%;min-width:0;height:17px;accent-color:#d0784b;cursor:pointer;margin:0}
+.cassette-progress input:disabled{cursor:default}
+@media(max-width:700px){.cassette-player{max-width:365px;margin-top:16px}.cassette-top{gap:12px;grid-template-columns:130px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.cassette-toggle canvas{transition:none}}
+/* A slim, square-headed transport slider instead of the browser's stock control. */
+.cassette-progress input{appearance:none;-webkit-appearance:none;background:transparent;outline-offset:3px}
+.cassette-progress input::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:0}
+.cassette-progress input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:7px;height:10px;margin-top:-4px;border:0;border-radius:0;background:#d0784b}
+.cassette-progress input::-moz-range-track{height:2px;background:var(--line);border-radius:0}
+.cassette-progress input::-moz-range-thumb{width:7px;height:10px;border:0;border-radius:0;background:#d0784b}
+.cassette-progress input:focus-visible{outline:1px solid var(--ink)}
+
+/* Preview 8: compact cassette sits at the outer right of the project actions. */
+#project .case-footer-actions{align-items:center;gap:12px;row-gap:16px}
+#project .cassette-player{flex:0 1 241px;width:min(100%,241px);min-width:0;max-width:241px;margin:0 0 0 auto;padding:0;border:0}
+#project .cassette-top{grid-template-columns:96px minmax(0,1fr);gap:9px;align-items:center}
+#project .cassette-play-icon{width:17px;height:17px;right:0;bottom:3px;font-size:9px}
+#project .cassette-track{gap:3px}
+#project .cassette-track strong{font-size:15px;line-height:1.1}
+#project .cassette-track>span{font-size:9px;line-height:1.25}
+#project .cassette-track #cassetteWave{width:88px;height:15px}
+#project .cassette-state{min-height:11px}
+#project .cassette-progress{grid-template-columns:25px minmax(0,1fr) 25px;gap:5px;font-size:9px;margin-top:2px}
+#project .cassette-progress input{height:13px}
+@media(max-width:700px){#project .cassette-player{flex-basis:241px}}
+/* The selected guide row returns to graphite. Download keeps the sunset accent. */
+:root[data-theme=light] .native-tabs button:nth-child(n)[aria-selected=true]{background:#555957;color:#f6f5f2}
+:root[data-theme=light] .native-tabs button:nth-child(n)[aria-selected=true] :is(strong,span,b,small){color:inherit}
+:root[data-theme=light] .native-tabs button:focus-visible{outline-color:#555957}
+
+/* Preview 9 — Pink Sky, borrowed from the home project's sunset glass.
+   Only the surrounding artwork plates and active guide row change. */
+:root[data-theme=light] .case-page{
+ --pink-sky:linear-gradient(180deg,#c3b6c5 0%,#d4b8be 34%,#e3c1b6 68%,#edcdb1 100%);
+ --pink-sky-rail:#9f9690;
+ --pink-sky-ink:#38312f;
+}
+:root[data-theme=light] .case-page .case-shot-image,
+:root[data-theme=light] .case-page .case-download-panel{
+ background:radial-gradient(circle,#71636019 .8px,transparent .8px) 0 0/16px 16px,var(--pink-sky);
+ border-color:var(--pink-sky-rail);
+}
+:root[data-theme=light] .case-page .case-shot-image:is(:hover,:focus-visible,[aria-pressed=true]){
+ background:radial-gradient(circle,#71636019 .8px,transparent .8px) 0 0/16px 16px,var(--pink-sky);
+ border-color:#8d747b;
+}
+:root[data-theme=light] .case-page .case-shot-image img{box-shadow:0 8px 21px #4e353f33}
+:root[data-theme=light] .case-page .case-download-panel .download-version,
+:root[data-theme=light] .case-page .case-download-panel .download-addons{color:#554b4c}
+:root[data-theme=light] .case-page .native-tabs button:nth-child(n)[aria-selected=true]{
+ background:linear-gradient(100deg,#c3b6c5 0%,#d4b8be 34%,#e3c1b6 68%,#edcdb1 100%);
+ color:var(--pink-sky-ink);
+ box-shadow:inset 0 0 0 1px var(--pink-sky-rail);
+}
+:root[data-theme=light] .case-page .native-tabs button:nth-child(n)[aria-selected=true] :is(strong,span,b,small){color:inherit}
+:root[data-theme=light] .case-page .native-tabs button:focus-visible{outline-color:#8d747b}

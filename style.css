@@ -881,3 +881,181 @@ html[lang=en] .fall-word:nth-child(n){font-size:clamp(12px,1.05vw,14px);line-hei
 @media(prefers-reduced-motion:reduce){.menu-panel.paper-opening,.menu-panel.paper-closing{animation:none}}
 @media(max-width:600px){.project-actions :is(.outline-button,.quiet-link){padding:8px 9px;min-height:40px}}
 .project-name h3{-webkit-text-stroke:.25px currentColor}
+
+/* Compact header utility group: equal gaps, time kept optically separate. */
+.header-right{gap:6px}
+.header-right .localtime{margin-inline-end:4px}
+@media(max-width:700px){.header-right{gap:4px}.header-right .localtime{margin-inline-end:0}}
+
+/* Preview 3: an inverse primary action, lighter wordmark, continuous inset rails. */
+.brand,.footer-brand,.entry-brand{font-weight:500;letter-spacing:-.045em}
+.brand>span:not(.mark),.footer-brand>strong,.entry-brand>span:not(.mark){font-weight:500;-webkit-text-stroke:.25px currentColor}
+/* All project actions rest transparent. Soft Stone prints the hover state. */
+.project-actions .project-primary{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}
+:root[data-theme=light] .project-actions .project-primary{border-color:var(--control-line)}
+.project-actions :is(.outline-button,.quiet-link){transition:background-color .16s,color .16s,border-color .16s}
+@media(hover:hover) and (pointer:fine){
+ :root[data-theme=dark] .project-actions :is(.outline-button,.quiet-link):hover{background:#deddd9;border-color:#deddd9;color:#242624}
+ :root[data-theme=light] .project-actions :is(.outline-button,.quiet-link):hover{background:#242624;border-color:#242624;color:#deddd9}
+}
+:root[data-theme=dark] .project-actions :is(.outline-button,.quiet-link):focus-visible{background:#deddd9;border-color:#deddd9;color:#242624}
+:root[data-theme=light] .project-actions :is(.outline-button,.quiet-link):focus-visible{background:#242624;border-color:#242624;color:#deddd9}
+.studio-dock{--rim-inset:1px;--rim-width:4px;--rim-outer-radius:6px;border-radius:var(--rim-outer-radius);padding:7px}
+.studio-dock::before{
+ inset:var(--rim-inset);padding:var(--rim-width);border-radius:calc(var(--rim-outer-radius) - var(--rim-inset));
+ background:repeating-linear-gradient(135deg,currentColor 0 .7px,transparent .7px 4px);
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;opacity:.24;
+}
+.studio-dock::after{inset:5px;border-radius:2px}
+[data-theme=light] .studio-dock::before{opacity:.21}
+@media(max-width:600px){.studio-dock{padding:6px;--rim-width:3px}.studio-dock::after{inset:4px}.studio-dock::before{opacity:.2}}
+/* Paper feed: stepped movement and an ink edge printing one line after another. */
+@property --menu-feed{
+ syntax:"<percentage>";inherits:true;initial-value:100%;
+}
+.menu-panel{
+ --menu-feed:100%;overflow:hidden;transform-origin:top right;
+ clip-path:inset(0 0 calc(100% - var(--menu-feed)) 0);
+}
+.menu-panel.paper-opening{animation:menu-feed-out 690ms steps(18,end) both,menu-paper-settle 690ms cubic-bezier(.18,.65,.3,1) both}
+.menu-panel.paper-closing{animation:menu-feed-in 260ms steps(9,end) both;pointer-events:none}
+.menu-panel.paper-opening::after{
+ content:"";position:absolute;inset-inline:0;top:calc(var(--menu-feed) - 2px);height:2px;
+ background:var(--ink);opacity:0;pointer-events:none;
+ animation:menu-feed-edge 690ms linear both;
+}
+.menu-panel.paper-opening a{position:relative;isolation:isolate}
+.menu-panel.paper-opening a::after{
+ content:"";position:absolute;inset:3px 0;border-radius:0;background:var(--ink);opacity:0;pointer-events:none;
+ transform:scaleX(0);transform-origin:left;animation:menu-ink-sweep 185ms ease-out both;
+ animation-delay:calc(var(--print-row,0) * 90ms + 28ms);
+}
+.menu-panel.paper-opening a:nth-child(1){--print-row:0}
+.menu-panel.paper-opening a:nth-child(2){--print-row:1}
+.menu-panel.paper-opening a:nth-child(3){--print-row:2}
+.menu-panel.paper-opening a:nth-child(4){--print-row:3}
+.menu-panel.paper-opening a:nth-child(5){--print-row:4}
+.menu-panel.paper-opening a:nth-child(6){--print-row:5}
+@keyframes menu-feed-out{from{--menu-feed:0%}to{--menu-feed:100%}}
+@keyframes menu-feed-in{from{--menu-feed:100%}to{--menu-feed:0%}}
+@keyframes menu-paper-settle{from{transform:translateY(-5px)}to{transform:translateY(0)}}
+@keyframes menu-feed-edge{0%{opacity:0}8%,86%{opacity:.48}100%{opacity:0}}
+@keyframes menu-ink-sweep{0%{opacity:0;transform:scaleX(0)}22%{opacity:.16}80%{opacity:.1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){
+ .menu-panel.paper-opening,.menu-panel.paper-closing,.menu-panel.paper-opening::after,.menu-panel.paper-opening a::after{animation:none}
+ .menu-panel{--menu-feed:100%;clip-path:none}
+}
+html[lang=th] .terminal-result{line-height:1.63;letter-spacing:0}
+.menu-panel:not(.paper-opening):not(.paper-closing){clip-path:none}
+
+/* Menu hover: a single inverse-ink strip prints across the actual label. */
+.menu-panel .menu-print-link{position:relative;isolation:isolate}
+.menu-panel .menu-print-link:hover{background:transparent}
+.menu-print-layer{
+ position:absolute;inset:3px 0;display:flex;align-items:center;justify-content:flex-start;padding:0 10px;
+ background:var(--ink);color:var(--bg);clip-path:inset(0 100% 0 0);
+ transition:clip-path 180ms steps(10,end);pointer-events:none;z-index:1;
+ line-height:inherit;font:inherit;white-space:nowrap;
+}
+:root[data-theme=dark] .menu-print-layer{background:#deddd9;color:#242624}
+:root[data-theme=light] .menu-print-layer{background:#242624;color:#deddd9}
+@media(hover:hover) and (pointer:fine){
+ .menu-print-link:hover .menu-print-layer{clip-path:inset(0);transition-duration:280ms;transition-timing-function:steps(16,end)}
+}
+.menu-print-link:focus-visible .menu-print-layer,.menu-print-link:active .menu-print-layer{clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){.menu-print-layer{transition:none!important}}
+
+/* Light-theme CRT: warm off-white convex glass, dark graphite phosphor,
+   with the sunset orange from the studio illustration as the accent. */
+[data-theme=light] .terminal-stage{
+ --ink:#282c29;--muted:#5e625b;--line:#85887d;--soft:#c6c6ba;
+ background:radial-gradient(ellipse at 50% 42%,#dedcd2 0%,#d3d1c7 60%,#bbbcb0 100%);
+ box-shadow:inset 0 0 0 1px #6f736e55,inset 0 0 9px #444a3c3d,inset 0 0 27px #5e61501b,0 1px 1px #ffffff6b;
+}
+[data-theme=light] .terminal-stage::before{
+ background:radial-gradient(ellipse at 50% -28%,#fffae845 0%,transparent 49%),
+ radial-gradient(ellipse at 50% 48%,transparent 57%,#53594b12 83%,#454b3e32 100%);
+ box-shadow:inset 0 1px 2px #fffcda6b,inset 1px 0 1px #6e756244,inset -1px 0 1px #6e756244;
+}
+[data-theme=light] .terminal-stage::after{
+ background:repeating-linear-gradient(0deg,transparent 0 2px,#45493f 2px 3px);opacity:.06
+}
+[data-theme=light] .terminal-stage .syntax-keyword{color:#3b527e}
+[data-theme=light] .terminal-stage .syntax-string{color:#486448}
+[data-theme=light] .terminal-stage .terminal-underline{color:#9b441c}
+[data-theme=light] .terminal-stage .fall-word:nth-child(n){color:var(--ink)}
+[data-theme=light] .terminal-dot{background:#b85126}
+[data-theme=light] .terminal-run:hover{color:#9b441c}
+[data-theme=light] .terminal-code-texture{color:#a7552d;opacity:.13}
+[data-theme=light] .terminal-phosphor{
+ background:linear-gradient(180deg,transparent 0%,#937a5a08 30%,#b9854c10 48%,#f5b47222 52%,#b9854c09 62%,transparent 100%);
+}
+[data-theme=light] .terminal-stage.is-booting{box-shadow:inset 0 0 20px #686b5766,inset 0 0 2px #a36c3f77}
+
+/* Preview 6: static wordmark + anonymous visitor number, compact header. */
+.header-brand-group{display:flex;align-items:center;gap:12px;min-width:0;justify-self:start}
+.header-brand-group .brand{white-space:nowrap;cursor:default}
+.hooman-number{display:inline-flex;align-items:baseline;gap:4px;font:10px/1.2 ui-monospace,Consolas,monospace;white-space:nowrap;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:11px}
+.hooman-number strong{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:1250px){.header-brand-group{flex-direction:column;align-items:flex-start;gap:5px}.hooman-number{border:0;padding:0;font-size:9px}}
+@media(max-width:600px){.header-brand-group{gap:4px}.hooman-number{font-size:9px}}
+/* A whole, optically even portrait rail with room above for speech. */
+.owner-art{margin-top:19px;padding:8px;background:none;border:1px solid var(--line)}
+.owner-bark{bottom:calc(100% + 5px)}
+.case-return{font-family:ui-monospace,Consolas,monospace;letter-spacing:.015em}
+.case-return:hover{color:var(--ink)}
+/* Scramble all project controls without changing their original label widths. */
+.project-decode-label{position:relative;display:inline-block;white-space:nowrap}
+.project-decoding .project-decode-label{color:transparent}
+.project-decoding .project-decode-label::after{content:attr(data-scramble);position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;overflow:hidden;pointer-events:none;font:600 11px/1 ui-monospace,Consolas,monospace;color:var(--ink)}
+:root[data-theme=dark] .project-decoding:is(:hover,:focus-visible) .project-decode-label::after{color:#242624}
+:root[data-theme=light] .project-decoding:is(:hover,:focus-visible) .project-decode-label::after{color:#deddd9}
+
+/* Preview 7: shared right rail and a footer-only Hooman number. */
+.hero-end .text-link{justify-self:end;text-align:right}
+#work .section-line>span:last-child{text-align:right}
+#work .project-art-meta{right:16px}
+#work .project-art-meta>span:last-child{margin-left:auto;text-align:right}
+.footer-end{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px;white-space:nowrap}
+.footer-end .hooman-number{padding-left:0;border:0;font-size:10px}
+.footer-end>a{line-height:1.3}
+@media(max-width:600px){#work .project-art-meta{right:13px}.footer-end{gap:5px}.footer-end .hooman-number{font-size:9px}}
+/* Light-mode project plate uses the original desk window's sunset colors. */
+:root[data-theme=light] #work .project-visual{
+ background:linear-gradient(180deg,#c3b6c5 0%,#d4b8be 34%,#e3c1b6 68%,#edcdb1 100%);
+ border:1px solid #9f9690;color:#383938;
+}
+:root[data-theme=light] #work .project-visual::before{
+ background:radial-gradient(ellipse at 50% 96%,#e4a97455,transparent 68%),radial-gradient(circle,#71636029 1px,transparent 1px) 0 0/16px 16px;opacity:.77;
+}
+:root[data-theme=light] #work .project-art-meta{color:#45403c}
+:root[data-theme=light] #work .project-facts{background:#e7ded8f5;color:#38332e;border-color:#988b84}
+:root[data-theme=light] #work .project-facts b{color:#615a55}
+:root[data-theme=light] #work .project-facts>span{border-color:#b9aca3}
+:root[data-theme=light] #work .project-corner{border-color:#554c45;opacity:.8}
+:root[data-theme=light] #work .project-screens .screen{box-shadow:0 8px 24px #4e353f33}
+/* Shared right-alignment guide: text does not touch the artwork border. */
+.hero-end .text-link,#work .section-line>span:last-child{margin-inline-end:16px}
+@media(max-width:600px){
+ .hero-end .text-link,#work .section-line>span:last-child{margin-inline-end:13px}
+ .footer .footer-brand{grid-column:1;grid-row:1}
+ .footer>span{grid-column:1;grid-row:2}
+ .footer-end{grid-column:2;grid-row:1/3;align-self:center}
+}
+
+/* Preview 8: slightly brighter warm CRT glass; keep convex shading and quiet raster. */
+[data-theme=light] .terminal-stage{
+ background:radial-gradient(ellipse at 50% 42%,#eae8df 0%,#e1dfd6 59%,#cfcec3 100%);
+ box-shadow:inset 0 0 0 1px #74766d44,inset 0 0 9px #52564b29,inset 0 0 27px #6a6b5310,0 1px 1px #ffffff6b;
+}
+[data-theme=light] .terminal-stage::before{
+ background:radial-gradient(ellipse at 50% -28%,#fffefa45 0%,transparent 49%),radial-gradient(ellipse at 50% 48%,transparent 57%,#53594b0d 83%,#454b3e24 100%);
+ box-shadow:inset 0 1px 2px #fffdf677,inset 1px 0 1px #6e75622b,inset -1px 0 1px #6e75622b;
+}
+[data-theme=light] .terminal-stage::after{opacity:.052}
+/* Allow the project description to occupy a single meaningful line on desktop. */
+@media(min-width:901px){
+ .project-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.26fr)}
+ .project-detail .project-description>p{max-width:none;text-wrap:wrap}
+}

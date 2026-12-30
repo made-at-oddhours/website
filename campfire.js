@@ -182,9 +182,9 @@
    const x=Math.round(w*p.x+Math.sin(now*p.speed+p.phase)*w*.085),y=Math.round(h*p.y+Math.cos(now*p.speed*.72+p.phase)*h*.12);
    const a=Math.pow((1+Math.sin(now*p.speed*3.3+p.phase))/2,3)*.85+.08;
    if(a<.15)continue;
-   ctx.fillStyle='#91e790';ctx.globalAlpha=a*.2;ctx.fillRect(x-2,y-2,5,5);
+   const light=document.documentElement.dataset.theme==='light';ctx.fillStyle=light?'#d17d48':'#91e790';ctx.globalAlpha=a*.2;ctx.fillRect(x-2,y-2,5,5);
    ctx.globalAlpha=a*.62;ctx.fillRect(x-1,y-1,3,3);
-   ctx.fillStyle='#c4f7ab';ctx.globalAlpha=a;ctx.fillRect(x,y,p.phase%2>1?2:1,1);
+   ctx.fillStyle=light?'#ffe4ad':'#c4f7ab';ctx.globalAlpha=a;ctx.fillRect(x,y,p.phase%2>1?2:1,1);
   }ctx.globalAlpha=1;
  }
  function tick(now){raf=0;if(!visible||document.hidden||reduce.matches)return;if(now-prev>48){draw(now);prev=now}raf=requestAnimationFrame(tick)}

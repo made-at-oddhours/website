@@ -115,6 +115,12 @@
 
   const toggle=document.querySelector('.studio-menu'),panel=document.getElementById('studioMenu');
   if(toggle&&panel){
+    // The print layer uses the translated label verbatim; the original link remains accessible.
+    panel.querySelectorAll('a').forEach(link=>{
+      const label=link.textContent.trim(),print=document.createElement('span');
+      print.className='menu-print-layer';print.setAttribute('aria-hidden','true');print.textContent=label;
+      link.append(print);link.classList.add('menu-print-link');
+    });
     let closeTimer=0;
     const isOpen=()=>toggle.getAttribute('aria-expanded')==='true';
     function set(open){
@@ -123,8 +129,9 @@
       const th=document.documentElement.lang==='th';
       toggle.setAttribute('aria-label',open?(th?'ปิดเมนู':'Close studio menu'):(th?'เปิดเมนู':'Open studio menu'));
       if(open){panel.hidden=false;panel.inert=false;panel.classList.remove('paper-closing');panel.classList.remove('paper-opening');void panel.offsetWidth;panel.classList.add('paper-opening')}
-      else{panel.inert=true;panel.classList.remove('paper-opening');if(reduce.matches){panel.hidden=true;return}panel.classList.add('paper-closing');closeTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove('paper-closing')},220)}
+      else{panel.inert=true;panel.classList.remove('paper-opening');if(reduce.matches){panel.hidden=true;return}panel.classList.add('paper-closing');closeTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove('paper-closing')},260)}
     }
+    panel.addEventListener('animationend',e=>{if(e.target===panel&&e.animationName==='menu-feed-out'&&isOpen())panel.classList.remove('paper-opening')});
     toggle.addEventListener('click',()=>set(!isOpen()));
     panel.addEventListener('click',e=>{if(e.target.closest('a')&&isOpen())set(false)});
     document.addEventListener('pointerdown',e=>{if(isOpen()&&!e.target.closest('.menu-wrap'))set(false)});

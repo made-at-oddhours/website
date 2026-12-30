@@ -71,6 +71,22 @@
   }
   support.addEventListener('pointerenter',decode);support.addEventListener('focus',decode);
  }
+ // Fixed-width glyph exchange on every project action (including Thai).
+ document.querySelectorAll('.project-actions :is(a,button)').forEach(control=>{
+  const text=control.textContent.trim();if(!text)return;
+  const label=document.createElement('span');label.className='project-decode-label';label.textContent=text;
+  control.replaceChildren(label);control.setAttribute('aria-label',text);
+  const chars='01/:+_#{}<>XYZ',units=Array.from(text),count=Math.max(3,units.length);
+  let frame=0,last=-Infinity;
+  function decode(){
+   if(reduce.matches||performance.now()-last<320)return;last=performance.now();cancelAnimationFrame(frame);
+   control.classList.add('project-decoding');const started=performance.now();
+   const tick=now=>{const t=(now-started)/285;if(t>=1){control.classList.remove('project-decoding');label.removeAttribute('data-scramble');return}
+    const resolved=Math.floor(t*count);label.dataset.scramble=Array.from({length:count},(_,i)=>i<resolved&&/^[A-Z ]+$/i.test(text)?units[i]||' ':chars[Math.floor(hash(i,Math.floor(t*10),count)*chars.length)]).join('');frame=requestAnimationFrame(tick)};
+   tick(started)
+  }
+  control.addEventListener('pointerenter',decode);control.addEventListener('focus',decode);
+ });
  // First tap keeps the existing close-up; a second tap, the visible +
  // label, keyboard activation or a deliberate hold opens the full image.
  const shotButtons=[...document.querySelectorAll('.case-shot-image')],shotDialog=document.getElementById('caseShotDialog');

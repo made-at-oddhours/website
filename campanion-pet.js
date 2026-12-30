@@ -73,7 +73,7 @@ const group=document.querySelector('.download-pet-group'),button=group?.querySel
 if(group&&button){
  let timer=0;const pose=p=>group.dataset.pose=p;
  function sleep(){clearTimeout(timer);pose('sleep')}
- function wake(){clearTimeout(timer);pose('wake');if(reduce.matches)return;timer=setTimeout(()=>{pose('bark');timer=setTimeout(()=>pose('awake'),1100)},200)}
+ function wake(){clearTimeout(timer);pose('wake');if(reduce.matches)return;timer=setTimeout(()=>{pose('bark');timer=setTimeout(()=>pose('awake'),2550)},200)}
  function wag(){clearTimeout(timer);pose('wag');timer=setTimeout(()=>{if(button.matches(':hover,:focus-visible'))pose('awake');else sleep()},1440)}
  button.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&group.dataset.pose!=='wag')wake()});
  button.addEventListener('pointerleave',()=>{if(group.dataset.pose!=='wag')sleep()});
