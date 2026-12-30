@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://by-oddhours.pages.dev/assets/odd-hours-social-midnight.jpg">
   <meta name="twitter:image:alt" content="ODD HOURS. Made outside the usual hours. A pixel art studio desk under a midnight sky.">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('odd-hours-theme')||'dark'}catch(e){};try{const r=JSON.parse(sessionStorage.getItem('odd-route')||'null');if(r&&r.path===location.pathname&&Date.now()-r.time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('route-arriving');document.documentElement.dataset.routeTone=r.tone}}catch(e){}</script>
-  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1-preview8"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1-preview9">
+  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1-preview8"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1-preview9"><link rel="stylesheet" href="campanion-release.css?v=2">
 </head>
 <body class="case-page">
 <div id="routeCurtain" aria-hidden="true"><canvas></canvas><div class="route-console"><pre class="route-name">&gt; render();</pre><span class="route-caret" aria-hidden="true"></span></div></div>
@@ -82,12 +82,18 @@
       <figure class="case-shot" data-tone="clay"><button type="button" class="case-shot-image" aria-pressed="false"><img loading="lazy" src="assets/forge.webp" alt="CAMPANION Forge" width="448" height="1118"><span class="shot-tag"><span class="shot-tag-dot" aria-hidden="true">+</span> <span>Forge</span></span></button><figcaption><strong>Forge</strong>Try equipment upgrades without spending in-game coins.</figcaption></figure>
       <figure class="case-download" id="downloads"><div class="case-download-panel">
         <div class="download-identity"><img class="download-logo" src="assets/pet/camp-icon-v101r2-128.png" alt="CAMPANION icon" width="128" height="128">
-        <span class="download-version">DEMO v1.0.1</span></div>
+        <span class="download-version" id="campanion-release-version">FULL INSTALLER</span></div>
         <div class="download-pet-group" data-pose="sleep">
           <div class="download-pet" aria-hidden="true"><img src="assets/pet/pet-sleep.webp" alt=""><span class="download-pet-atlas"></span><span class="download-woof"><i>woof!</i><i>woof!</i><i>woof!</i><b>+</b></span></div>
-          <a class="download-main" href="downloads/CAMPANION-v1.0.1-DEMO.zip" download><span>Download</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+          <a class="download-main" href="https://github.com/made-at-oddhours/campanion/releases/latest/download/CAMPANION-LATEST.zip" download><span id="campanion-download-label">Download</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
         </div>
-        <a class="download-addons" href="https://github.com/made-at-oddhours/campanion/releases" target="_blank" rel="noopener noreferrer">Update patch 24.12.26</a>
+        <div class="download-release-meta">
+          <div class="download-release-info" aria-live="polite">
+            <span id="campanion-release-date">Latest update</span>
+            <span id="campanion-game-patch" hidden></span>
+          </div>
+          <a class="download-addons" id="campanion-patch-link" href="https://github.com/made-at-oddhours/campanion/releases/latest" target="_blank" rel="noopener noreferrer" title="For existing installations">Update patch ↗</a>
+        </div>
       </div><figcaption><strong>CAMPANION</strong><span>Download the extension</span></figcaption></figure>
     </div>
     <p class="case-note">Interface screenshots from the project's development.</p>
@@ -123,4 +129,4 @@
 <script src="language.js?v=hotfix1.0.1-preview8"></script><script src="case.js?v=26"></script><script src="motion.js"></script><script src="theme-transition.js?v=26"></script>
 <script src="studio-details.js?v=hotfix1.0.1-preview4"></script><script src="studio-extras.js?v=hotfix1.0.1-preview6"></script><script src="campanion-lab.js?v=16"></script><script src="signal-wave.js?v=hotfix-hoptic01"></script>
 <script src="campanion-pet.js?v=hotfix1.0.1-preview6"></script>
-<script src="hooman.js?v=hotfix1.0.1-preview6"></script><script src="cassette-player.js?v=hotfix1.0.1-preview7"></script><script src="mobile-feedback.js?v=hotfix-hoptic01"></script></body></html>
+<script src="hooman.js?v=hotfix1.0.1-preview6"></script><script src="cassette-player.js?v=hotfix1.0.1-preview7"></script><script src="mobile-feedback.js?v=hotfix-hoptic01"></script><script src="campanion-release.js?v=2"></script></body></html>

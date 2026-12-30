@@ -1,0 +1,30 @@
+/* Preserve the original gallery tile, icon, pet, button and desktop height.
+   The existing patch link remains directly underneath the new status text. */
+#downloads .download-release-meta {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+#downloads .download-release-info {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#downloads .download-release-info [hidden] { display: none; }
+#downloads .download-release-meta .download-addons {
+  margin-top: 0;
+  text-align: center;
+}
+/* Only allow the narrowest tile enough space for the three lines of status. */
+@media(max-width:640px) {
+  #downloads .case-download-panel { min-height: 235px; }
+  #downloads .download-release-info { font-size:10px; }
+}
