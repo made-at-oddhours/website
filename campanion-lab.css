@@ -177,31 +177,50 @@ body.case-shot-open{overflow:hidden}
 .lab-chevron{display:inline-block;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);justify-self:center}
 @media(max-width:750px){#caseForest{opacity:.30}}
 
-
-/* Compact downloads: exactly one gallery cell, same specimen height. */
-.case-heading h1{letter-spacing:-.055em}
-.case-gallery-end{margin:0;min-width:0;scroll-margin-top:85px}
-.gallery-download-card{box-sizing:border-box;height:clamp(270px,31vw,385px);border:1px solid var(--line);background:var(--soft);padding:clamp(12px,1.5vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;overflow:hidden}
-.download-pet-stage{position:relative;flex:1 1 auto;min-height:48px;display:grid;place-items:center;isolation:isolate}
-.download-pet-sleep{display:block;object-fit:contain;max-width:100%;image-rendering:pixelated}
-.download-pet-atlas{display:none;position:absolute;top:50%;left:50%;width:96px;height:96px;transform:translate(-50%,-50%);background:url('assets/pet/welcome163-dog.webp') 0 0/960px 96px no-repeat;image-rendering:pixelated}
-.download-pet-z{position:absolute;top:calc(50% - 36px);left:calc(50% + 28px);color:var(--muted);font:12px ui-monospace,Consolas,monospace;animation:gallery-pet-z 4s steps(1,end) infinite}
-.download-pet-z sup{font-size:8px}
-.gallery-download-card[data-pose]:not([data-pose=sleep]) :is(.download-pet-sleep,.download-pet-z){visibility:hidden}
-.gallery-download-card[data-pose]:not([data-pose=sleep]) .download-pet-atlas{display:block}
-.gallery-download-card[data-pose=wake] .download-pet-atlas{background-position:-384px 0}
-.gallery-download-card[data-pose=wag] .download-pet-atlas{animation:gallery-pet-wag .28s steps(1,end) infinite}
-@keyframes gallery-pet-wag{0%,100%{background-position:0 0}50%{background-position:-96px 0}}
-@keyframes gallery-pet-z{0%,50%,100%{opacity:0}65%,85%{opacity:1}}
-.gallery-download-links{display:grid;gap:0}
-.gallery-download-row{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:49px;min-width:0;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;line-height:1.4}
-.gallery-download-row>span{min-width:0}
-.gallery-download-row strong{display:block;font-size:14px;line-height:1.4;font-weight:400}
-.gallery-download-row small{display:block;color:var(--muted);font:10px/1.5 ui-monospace,Consolas,monospace;margin-top:3px;overflow-wrap:anywhere}
-.gallery-download-row svg{width:16px!important;height:16px!important;flex:0 0 16px;color:var(--case-accent-text,var(--case-accent))}
-.gallery-download-row:is(:hover,:focus-visible){color:var(--case-accent-text,var(--ink));border-color:currentColor}
-.case-gallery-end figcaption{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.55}
-.case-gallery-end figcaption strong{display:block;color:var(--ink);font-size:15px;font-weight:500}
-@media(max-width:960px){.gallery-download-card{height:clamp(260px,38vw,365px)}}
-@media(max-width:640px){.gallery-download-card{height:clamp(200px,62vw,325px);padding:10px;gap:2px}.gallery-download-row{gap:4px;min-height:48px;padding:7px 0}.gallery-download-row strong{font-size:12px}.gallery-download-row small{font-size:9px}.download-pet-stage{min-height:44px}.download-pet-sleep{max-height:48px;object-fit:contain}.download-pet-atlas{transform:translate(-50%,-50%) scale(.7)}.download-pet-z{top:calc(50% - 22px);left:calc(50% + 27px)}.case-gallery-end figcaption{font-size:12px}.case-gallery-end figcaption strong{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.download-pet-z,.download-pet-atlas{animation:none!important}}
+/* hotfix1.0.1: an eighth gallery tile, aligned with the original seven. */
+.case-heading h1{font-weight:500;letter-spacing:-.065em}
+@media(min-width:751px){.case-heading{grid-template-columns:minmax(0,1.618fr) minmax(0,1fr)}}
+.case-download{scroll-margin-top:90px}
+.case-download-panel{
+ position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:9px;height:clamp(270px,31vw,385px);padding:14px 12px;
+ border:1px solid var(--line);background:var(--soft);text-align:center;
+}
+.download-logo{width:48px;height:48px;object-fit:contain;image-rendering:auto}
+.download-version{font:11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em;color:var(--muted)}
+.download-pet-group{position:relative;display:grid;place-items:center;padding-top:70px;width:100%;max-width:176px}
+.download-pet{position:absolute;left:50%;top:8px;width:72px;height:64px;transform:translateX(-50%);pointer-events:none;z-index:2}
+.download-pet img{position:absolute;bottom:0;left:50%;width:55px;max-width:none;transform:translateX(-50%);image-rendering:pixelated}
+.download-pet-atlas{display:none;position:absolute;bottom:-1px;left:50%;width:72px;height:72px;transform:translateX(-50%);background:url("assets/pet/welcome163-dog.webp") 0 0/720px 72px no-repeat;image-rendering:pixelated}
+.download-pet-group:not([data-pose=sleep]) .download-pet img{display:none}
+.download-pet-group:not([data-pose=sleep]) .download-pet-atlas{display:block}
+.download-pet-group[data-pose=wake] .download-pet-atlas{background-position:-288px 0}
+.download-pet-group[data-pose=bark] .download-pet-atlas{animation:download-bark 550ms steps(1,end) 2}
+.download-pet-group[data-pose=wag] .download-pet-atlas{animation:download-wag 240ms steps(1,end) 6}
+.download-woof{display:none;position:absolute;right:-5px;top:-5px;color:var(--ink);font:10px ui-monospace,Consolas,monospace;transform:rotate(-5deg)}
+.download-pet-group[data-pose=bark] .download-woof{display:block}
+@keyframes download-bark{0%,64%,100%{background-position:0 0;bottom:-1px}30%{background-position:-72px 0;bottom:3px}82%{background-position:-288px 0;bottom:-1px}}
+@keyframes download-wag{0%,100%{background-position:0 0}50%{background-position:-72px 0}}
+.download-main{
+ display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:40px;
+ border:1px solid #a8decc;background:#a8decc;color:#172923;font-size:13px;font-weight:500;padding:9px 12px;
+ transition:background .15s,border-color .15s;
+}
+.download-main:hover,.download-main:focus-visible{background:#c9f0e2;border-color:#c9f0e2}
+[data-theme=light] .download-main{background:#284d42;color:#fff;border-color:#284d42}
+[data-theme=light] .download-main:hover,[data-theme=light] .download-main:focus-visible{background:#1c3a31;border-color:#1c3a31}
+.download-addons{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);line-height:1.6;margin-top:1px}
+.download-addons:hover{color:var(--ink);border-color:var(--ink)}
+.download-icon{flex:none;vertical-align:middle}
+.case-footer-actions .outline-button{display:inline-flex;align-items:center;gap:8px}
+.camp-art-stage #campScene{opacity:1!important;image-rendering:pixelated;transition:none;pointer-events:none}
+.camp-art-stage #campScene[hidden],.camp-art-stage img[hidden]{display:none}
+@media(max-width:960px){.case-download-panel{height:clamp(260px,38vw,365px)}}
+@media(max-width:640px){.case-download-panel{height:clamp(200px,62vw,325px);gap:5px;padding:10px 8px}.download-logo{width:36px;height:36px}.download-version{font-size:10px}.download-pet-group{padding-top:59px}.download-pet{top:0}.download-main{font-size:12px;min-height:40px;padding:8px}.download-addons{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.download-pet-atlas,.download-main{animation:none!important;transition:none}}
+.case-download{margin:0;min-width:0;position:relative;isolation:isolate}
+.case-download figcaption{margin-top:12px;font-size:13px;line-height:1.55;color:var(--muted)}
+.case-download figcaption strong{display:block;color:var(--ink);font-size:15px;font-weight:500;line-height:1.4;margin-bottom:4px}
+@media screen and (max-width:640px){.case-download figcaption{font-size:12px}.case-download figcaption strong{font-size:14px}}
+/* Optical medium weight without replacing the original Latin typeface. */
+.case-heading h1{-webkit-text-stroke:.6px currentColor}

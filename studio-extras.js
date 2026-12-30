@@ -60,6 +60,17 @@
    }a.addEventListener('pointerenter',decode);a.addEventListener('focus',decode);
   })
  }
+ // The same fixed-width glyph exchange as the dock, without scrambling the plus icon.
+ const support=document.querySelector('.support-link'),supportLabel=support?.querySelector('.support-label');
+ if(support&&supportLabel){
+  const text=supportLabel.textContent.trim(),chars='01/:+_#{}<>XYZ',count=Math.max(3,Array.from(text).length);
+  let frame=0,last=-Infinity;
+  function decode(){if(reduce.matches||performance.now()-last<320)return;last=performance.now();cancelAnimationFrame(frame);support.classList.add('support-decoding');const started=performance.now();
+   const tick=now=>{const t=(now-started)/285;if(t>=1){support.classList.remove('support-decoding');supportLabel.removeAttribute('data-scramble');return}const resolved=Math.floor(t*count);supportLabel.dataset.scramble=Array.from({length:count},(_,i)=>i<resolved&&/^[A-Z ]+$/i.test(text)?text[i]||' ':chars[Math.floor(hash(i,Math.floor(t*10),count)*chars.length)]).join('');frame=requestAnimationFrame(tick)};
+   frame=requestAnimationFrame(tick)
+  }
+  support.addEventListener('pointerenter',decode);support.addEventListener('focus',decode);
+ }
  // First tap keeps the existing close-up; a second tap, the visible +
  // label, keyboard activation or a deliberate hold opens the full image.
  const shotButtons=[...document.querySelectorAll('.case-shot-image')],shotDialog=document.getElementById('caseShotDialog');

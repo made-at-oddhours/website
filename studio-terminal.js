@@ -61,7 +61,7 @@
      const band=rand(1,y);if(band>.72)continue;
      for(let x=7;x<w-6;x+=6){
       const n=rand(x,y);if(n>.45+fade*.25)continue;
-      ctx.fillStyle=n<.085?'#9bb2a5':n<.16?(document.documentElement.dataset.theme==='light'?'#ffad7c':'#98a9d3'):'#d2d7d0';
+      ctx.fillStyle=n<.085?'#9bb2a5':n<.16?'#98a9d3':'#d2d7d0';
       ctx.globalAlpha=fade*(n<.085?.52:.16+band*.28);
       if(n<.045)ctx.fillRect(x,y+2,Math.min(12,w-x-5),6);
       else ctx.fillText(glyphs[Math.floor(rand(y,x)*glyphs.length)],x+(band>.58?5:0),y);

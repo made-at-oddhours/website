@@ -5,7 +5,7 @@
   <meta name="description" content="CAMPANION, an unofficial companion tool for Night Camp. A project by Odd Hours Studio.">
   <meta name="theme-color" content="#242424"><title>CAMPANION | Odd Hours Studio</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('odd-hours-theme')||'dark'}catch(e){};try{const r=JSON.parse(sessionStorage.getItem('odd-route')||'null');if(r&&r.path===location.pathname&&Date.now()-r.time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('route-arriving');document.documentElement.dataset.routeTone=r.tone}}catch(e){}</script>
-  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style-v115.css"><link rel="stylesheet" href="campanion-lab-v114.css">
+  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1">
 </head>
 <body class="case-page">
 <div id="routeCurtain" aria-hidden="true"><canvas></canvas><div class="route-console"><pre class="route-name">&gt; render();</pre><span class="route-caret" aria-hidden="true"></span></div></div>
@@ -15,7 +15,7 @@
 <header class="top shell">
   <a class="brand" href="index.html#main" aria-label="Odd Hours home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><span>ODD HOURS<span class="brand-period">.</span></span></a>
   <nav aria-label="Main navigation"><a href="index.html#work"><span data-decode="hover">Work</span></a><a href="index.html#studio"><span data-decode="hover">Studio</span></a><a href="index.html#support"><span data-decode="hover">Support</span></a><a href="about.html"><span data-decode="hover">About</span></a><a href="contact.html"><span data-decode="hover">Contact</span></a></nav>
-  <div class="header-right"><button type="button" class="site-language" data-site-language aria-label="Switch to Thai">TH</button><div class="localtime"><span>BKK</span><time data-clock>00:00</time></div><button class="theme" id="themeToggle" type="button" aria-label="Switch to light mode"><span class="theme-glyph" aria-hidden="true"></span><span id="themeText">Light mode</span></button>
+  <div class="header-right"><div class="localtime"><span>BKK</span><time data-clock>00:00</time></div><button type="button" class="site-language" data-site-language aria-label="Switch to Thai">TH</button><button class="theme" id="themeToggle" type="button" aria-label="Switch to light mode"><span class="theme-glyph" aria-hidden="true"></span><span id="themeText">Light mode</span></button>
     <div class="menu-wrap"><button class="studio-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="studioMenu" aria-label="Open studio menu"><span class="menu-icon" aria-hidden="true"></span></button><div id="studioMenu" class="menu-panel" hidden><a href="index.html#work">Work </a><a href="index.html#studio">Studio </a><a href="index.html#support">Support </a><a href="about.html">About </a><a href="contact.html">Contact </a><a href="https://github.com/made-at-oddhours" target="_blank" rel="noopener noreferrer">GitHub </a></div></div></div>
 </header>
 <nav class="studio-dock case-dock" aria-label="Case study navigation" hidden><a href="index.html#work" class="dock-home" aria-label="All work"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span></a><a href="#main">Overview</a><a href="#playground">Playground</a><a href="#experience">Gallery</a><a href="contact.html">Contact</a><button type="button" data-dock-theme aria-label="Switch color mode"><span class="theme-glyph" aria-hidden="true"></span></button></nav>
@@ -24,12 +24,12 @@
   <div class="case-heading">
     <canvas id="caseForest" aria-hidden="true"></canvas>
     <div class="case-title-block"><span class="metadata case-index">[1] EXTENSION / 2026</span><h1><span data-decode="enter">CAMPANION</span><span class="hero-dot">.</span></h1><p class="case-tagline">Every adventure needs a companion.</p></div>
-    <div><p>An unofficial tool for Night Camp. Find what you need and enjoy the game.</p><div class="project-actions"><a class="outline-button" href="#playground"><span data-decode="hover">Try the tools</span></a><a class="quiet-link" href="https://github.com/made-at-oddhours/campanion" target="_blank" rel="noopener noreferrer">GitHub</a><a class="quiet-link official-game-link" href="https://nightcamp.app/" target="_blank" rel="noopener noreferrer"><span>Official Night Camp</span></a></div></div>
+    <div><p>An unofficial tool for Night Camp. Find what you need and enjoy the game.</p><div class="project-actions"><a class="outline-button case-download-jump" href="#downloads"><span>Downloads</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a class="quiet-link" href="https://github.com/made-at-oddhours/campanion/releases" target="_blank" rel="noopener noreferrer">Releases</a><a class="outline-button" href="#playground">Try the tools</a><a class="quiet-link official-game-link" href="https://nightcamp.app/" target="_blank" rel="noopener noreferrer"><span>Official Night Camp</span></a></div></div>
   </div>
   <div class="case-cover" aria-label="CAMPANION interface preview">
     <div class="project-art-meta"><span>[1] CAMPANION</span><span>IN DEVELOPMENT</span></div>
     <div class="project-screens"><div class="screen side-screen"><img src="assets/bosshunt.webp" alt="Boss Hunt interface" width="448" height="1118"></div><div class="screen main-screen"><img src="assets/dashboard.webp" alt="Tonight dashboard interface" width="448" height="1118"></div><div class="screen side-screen"><img src="assets/mypack.webp" alt="My Pack interface" width="448" height="1118"></div></div>
-    <div class="case-camp-art"><div class="camp-art-stage"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="assets/campanion-camp-animated.gif"><img src="assets/campanion-camp.webp" alt="A pixel-art forest campsite with a tent, campfire and dog" width="384" height="256"></picture></div></div>
+    <div class="case-camp-art"><div class="camp-art-stage"><img src="assets/campanion-camp.webp" alt="A pixel-art forest campsite with a tent, campfire and dog" width="384" height="256"><canvas id="campScene" width="384" height="256" hidden aria-hidden="true"></canvas></div></div>
     <span class="project-corner p1"></span><span class="project-corner p2"></span>
   </div>
   <div class="case-meta"><div><span class="metadata">ROLE</span><strong>Product &amp; UX/UI design</strong></div><div><span class="metadata">FORMAT</span><strong>Game companion</strong></div><div><span class="metadata">DEMO RELEASE</span><strong>December 2026</strong></div></div>
@@ -65,26 +65,22 @@
       <figure class="case-shot" data-tone="sage"><button type="button" class="case-shot-image" aria-pressed="false"><img loading="lazy" src="assets/guide.webp" alt="CAMPANION Guide" width="448" height="1118"><span class="shot-tag"><span class="shot-tag-dot" aria-hidden="true">+</span> <span>Guide</span></span></button><figcaption><strong>Guide</strong>Look up useful game controls and information.</figcaption></figure>
       <figure class="case-shot" data-tone="pink"><button type="button" class="case-shot-image" aria-pressed="false"><img loading="lazy" src="assets/elementlab.webp" alt="CAMPANION Element Lab" width="448" height="1118"><span class="shot-tag"><span class="shot-tag-dot" aria-hidden="true">+</span> <span>Element Lab</span></span></button><figcaption><strong>Element Lab</strong>Explore how elements interact.</figcaption></figure>
       <figure class="case-shot" data-tone="clay"><button type="button" class="case-shot-image" aria-pressed="false"><img loading="lazy" src="assets/forge.webp" alt="CAMPANION Forge" width="448" height="1118"><span class="shot-tag"><span class="shot-tag-dot" aria-hidden="true">+</span> <span>Forge</span></span></button><figcaption><strong>Forge</strong>Try equipment upgrades without spending in-game coins.</figcaption></figure>
-      <figure class="case-gallery-end" id="downloads">
-        <div class="gallery-download-card" data-pet-download>
-          <div class="download-pet-stage" aria-hidden="true">
-            <img class="download-pet-sleep" src="assets/pet/pet-sleep.webp" alt="" width="92" height="62" style="width:92px;height:62px">
-            <span class="download-pet-atlas"></span><span class="download-pet-z">z<sup>z</sup></span>
-          </div>
-          <div class="gallery-download-links">
-            <a class="gallery-download-row" href="https://github.com/made-at-oddhours/campanion/releases/download/v1.0.1-demo/CAMPANION-v1.0.1-DEMO.zip"><span><strong>Download Demo</strong><small>v1.0.1 · 13.4 MB</small></span><svg width="16" height="16" style="width:16px;height:16px;flex:0 0 16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-            <a class="gallery-download-row" href="https://github.com/made-at-oddhours/campanion/releases/download/v1.0.2/CAMPANION-PATCH-24.12.26.zip"><span><strong>Download Patch</strong><small>v1.0.2 · 3.17 MB</small></span><svg width="16" height="16" style="width:16px;height:16px;flex:0 0 16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
-          </div>
+      <figure class="case-download" id="downloads"><div class="case-download-panel">
+        <img class="download-logo" src="campanion-original/brand-isometric.png" alt="CAMPANION logo" width="128" height="128">
+        <span class="download-version">DEMO v1.0.1</span>
+        <div class="download-pet-group" data-pose="sleep">
+          <div class="download-pet" aria-hidden="true"><img src="assets/pet/pet-sleep.webp" alt=""><span class="download-pet-atlas"></span><span class="download-woof">woof!</span></div>
+          <a class="download-main" href="downloads/CAMPANION-v1.0.1-DEMO.zip" download><span>Download</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
         </div>
-        <figcaption><strong>CAMPANION</strong><span>Downloads</span></figcaption>
-      </figure>
+        <a class="download-addons" href="https://github.com/made-at-oddhours/campanion/releases" target="_blank" rel="noopener noreferrer">Add-ons on GitHub</a>
+      </div><figcaption><strong>CAMPANION</strong><span>Download the extension</span></figcaption></figure>
     </div>
     <p class="case-note">Interface screenshots from the project's development.</p>
   </section>
 
-  <section class="case-section case-text-grid" id="project"><div><span class="metadata">THE PROJECT</span><h2>Made with care.<br>Still growing.</h2></div><div data-print-group><p data-print>A passion project, a design challenge, and a place to learn by doing. I’m still building, testing and listening. Feedback is always welcome.</p><p data-print>CAMPANION is an unofficial information companion for Night Camp. Night Camp is a separate game.</p><div class="case-footer-actions"><a class="outline-button" href="https://github.com/made-at-oddhours/campanion" target="_blank" rel="noopener noreferrer">GitHub</a><a class="outline-button" href="https://github.com/made-at-oddhours/campanion/releases" target="_blank" rel="noopener noreferrer">Releases</a></div></div></section>
+  <section class="case-section case-text-grid" id="project"><div><span class="metadata">THE PROJECT</span><h2>Made with care.<br>Still growing.</h2></div><div data-print-group><p data-print>A passion project, a design challenge, and a place to learn by doing. I’m still building, testing and listening. Feedback is always welcome.</p><p data-print>CAMPANION is an unofficial information companion for Night Camp. Night Camp is a separate game.</p><div class="case-footer-actions"><a class="outline-button" href="https://github.com/made-at-oddhours/campanion" target="_blank" rel="noopener noreferrer">GitHub</a><a class="outline-button" href="downloads/CAMPANION-Soundtrack.zip" download><span>Soundtrack</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></div></div></section>
 </main>
-<footer class="shell footer"><a class="footer-brand" href="index.html#main"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><strong>ODD HOURS.</strong></a><span>Independent studio · Bangkok</span><a href="index.html#work">← All work</a><span class="visitor-counter" title="Visits since the counter was enabled">HOOMANS <output data-visitor-count>—</output></span></footer>
+<footer class="shell footer"><a class="footer-brand" href="index.html#main"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><strong>ODD HOURS.</strong></a><span>Independent studio · Bangkok</span><a href="index.html#work">← All work</a></footer>
 <dialog id="caseShotDialog" class="case-shot-dialog" aria-labelledby="caseShotDialogTitle">
   <div class="case-shot-dialog-bar">
     <div class="case-shot-dialog-title"><span class="case-shot-dialog-dot" aria-hidden="true"></span><span id="caseShotDialogTitle"></span></div>
@@ -93,8 +89,7 @@
   <div class="case-shot-dialog-stage"><img id="caseShotZoomImage" alt="" decoding="async"></div>
 </dialog>
 <span id="signalHint" class="signal-hint" aria-hidden="true">+ CLICK</span><canvas id="themeTransition" aria-hidden="true" hidden></canvas>
-<script src="language-v114.js"></script><script src="case.js?v=26"></script><script src="motion-v114.js"></script><script src="theme-transition.js?v=26"></script>
-<script src="studio-details.js?v=19"></script><script src="studio-extras.js?v=33"></script><script src="campanion-lab.js?v=16"></script><script src="signal-wave.js?v=35"></script>
-<script src="visits.js?v=1" defer></script>
-<script src="download-pet-v114.js" defer></script>
+<script src="language.js?v=hotfix1.0.1"></script><script src="case.js?v=26"></script><script src="motion.js"></script><script src="theme-transition.js?v=26"></script>
+<script src="studio-details.js?v=hotfix1.0.1"></script><script src="studio-extras.js?v=hotfix1.0.1"></script><script src="campanion-lab.js?v=16"></script><script src="signal-wave.js?v=35"></script>
+<script src="campanion-pet.js?v=hotfix1.0.1"></script>
 </body></html>

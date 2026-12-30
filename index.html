@@ -8,7 +8,7 @@
   <title>ODD HOURS | Independent Creative Studio</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('odd-hours-theme')||'dark'}catch(e){};try{const r=JSON.parse(sessionStorage.getItem('odd-route')||'null');if(r&&r.path===location.pathname&&Date.now()-r.time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('route-arriving');document.documentElement.dataset.routeTone=r.tone}}catch(e){}</script>
   <link rel="icon" type="image/svg+xml" href="assets/odd-hours-mark.svg">
-  <link rel="stylesheet" href="style-v115.css">
+  <link rel="stylesheet" href="style.css?v=hotfix1.0.1">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
 </head>
 <body>
@@ -35,8 +35,8 @@
 <header class="top shell" id="top">
   <a href="#top" class="brand" aria-label="Odd Hours home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><span>ODD HOURS<span class="brand-period">.</span></span></a>
   <nav aria-label="Main navigation"><a href="#work"><span data-decode="hover">Work</span></a><a href="#studio"><span data-decode="hover">Studio</span></a><a href="#support"><span data-decode="hover">Support</span></a><a href="about.html"><span data-decode="hover">About</span></a><a href="contact.html"><span data-decode="hover">Contact</span></a></nav>
-  <div class="header-right"><button type="button" class="site-language" data-site-language aria-label="Switch to Thai">TH</button>
-    <div class="localtime"><span>BKK</span><time data-clock>00:00</time></div>
+  <div class="header-right"><div class="localtime"><span>BKK</span><time data-clock>00:00</time></div>
+    <button type="button" class="site-language" data-site-language aria-label="Switch to Thai">TH</button>
     <button class="theme" type="button" id="themeToggle" aria-label="Switch to light mode"><span class="theme-glyph" aria-hidden="true"></span><span id="themeText">Light mode</span></button>
     <div class="menu-wrap"><button class="studio-menu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="studioMenu" aria-label="Open studio menu"><span class="menu-icon" aria-hidden="true"></span></button><div id="studioMenu" class="menu-panel" hidden><a href="index.html#work">Work </a><a href="index.html#studio">Studio </a><a href="index.html#support">Support </a><a href="about.html">About </a><a href="contact.html">Contact </a><a href="https://github.com/made-at-oddhours" target="_blank" rel="noopener noreferrer">GitHub </a></div></div>
   </div>
@@ -82,7 +82,7 @@
       </a>
       <div class="project-detail">
         <div class="project-name"><h3><span data-decode="enter">CAMPANION</span></h3><span>[1] EXTENSION / 2026</span></div>
-        <div class="project-description"><p>An unofficial tool for Night Camp. Find daily activities, loot and game information in one place.</p><div class="project-actions"><a class="outline-button" href="campanion.html"><span data-decode="hover">View project</span></a><a class="quiet-link" href="https://github.com/made-at-oddhours/campanion" target="_blank" rel="noopener noreferrer">GitHub</a><a class="quiet-link" href="campanion.html#playground">Try live tools</a><button class="quiet-link" type="button" data-open-gallery style="background:none;border-width:0 0 1px;padding:0 0 2px">Screenshots</button></div></div>
+        <div class="project-description"><p>An unofficial tool for Night Camp. Find daily activities, loot and game information in one place.</p><div class="project-actions"><a class="outline-button" href="campanion.html"><span data-decode="hover">View project</span></a><a class="quiet-link" href="https://github.com/made-at-oddhours/campanion" target="_blank" rel="noopener noreferrer">GitHub</a><a class="quiet-link" href="campanion.html#playground">Try live tools</a><button class="quiet-link" type="button" data-open-gallery>Screenshots</button></div></div>
       </div>
     </article>
   </section>
@@ -137,10 +137,10 @@ function explore() { make(); }
   <section class="support-section" id="support" aria-labelledby="support-title">
     <div class="support-art"><canvas id="nuggetArt" width="36" height="28" role="img" aria-label="A little pixel-art box of chicken nuggets"></canvas></div>
     <div class="support-info"><h2 id="support-title">Buy me chicken nuggets.</h2><p>If you enjoy what I make, a few nuggets help keep this little studio going. No pressure. Your support means a lot.</p></div>
-    <a class="support-link" href="https://ko-fi.com/byoddhours" target="_blank" rel="noopener noreferrer"><span class="support-plus" aria-hidden="true">+</span><span data-decode="hover" data-decode-thai>Send some nuggets</span></a>
+    <a class="support-link" href="https://ko-fi.com/byoddhours" target="_blank" rel="noopener noreferrer"><span class="support-plus" aria-hidden="true">+</span><span class="support-label">Send some nuggets</span></a>
   </section>
 </main>
-<footer class="shell footer"><div class="footer-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><strong>ODD HOURS.</strong></div><span>Independent studio · Bangkok</span><a href="#top"><span data-decode="hover">Back to top</span></a><span class="visitor-counter" title="Visits since the counter was enabled">HOOMANS <output data-visitor-count>—</output></span></footer>
+<footer class="shell footer"><div class="footer-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" focusable="false" aria-hidden="true"><path d="M0 0H9V1.7H1.7V9H0ZM0 15H1.7V22.3H9V24H0ZM15 22.3H22.3V15H24V24H15ZM15 3H18V0H21V3H24V6H21V9H18V6H15Z"/></svg></span><strong>ODD HOURS.</strong></div><span>Independent studio · Bangkok</span><a href="#top"><span data-decode="hover">Back to top</span></a></footer>
 
 <dialog id="gallery" aria-labelledby="galleryTitle">
   <div class="gallery-header"><div><span class="metadata">SELECTED WORK / 2026</span><h2 id="galleryTitle"><span data-decode="gallery">CAMPANION</span></h2></div><button class="close" aria-label="Close project" type="button" id="closeGallery">×</button></div>
@@ -152,13 +152,12 @@ function explore() { make(); }
 <canvas id="pixelCurtain" aria-hidden="true"></canvas>
 <canvas id="themeTransition" aria-hidden="true" hidden></canvas>
 
-<script src="language-v114.js"></script><script src="app.js?v=32"></script>
+<script src="language.js?v=hotfix1.0.1"></script><script src="app.js?v=32"></script>
 <script src="nuggets.js?v=13"></script>
-<script src="motion-v114.js"></script>
+<script src="motion.js"></script>
 <script src="theme-transition.js?v=26"></script>
 <script src="campfire.js?v=31"></script>
 <script src="project-ascii.js?v=11"></script>
 <script src="pixel-world.js?v=33"></script>
-<script src="studio-details.js?v=19"></script>
-<script src="studio-extras.js?v=33"></script><script src="studio-terminal-v115.js"></script><script src="signal-wave.js?v=35"></script><script src="visits.js?v=1" defer></script>
-</body></html>
+<script src="studio-details.js?v=hotfix1.0.1"></script>
+<script src="studio-extras.js?v=hotfix1.0.1"></script><script src="studio-terminal.js?v=33"></script><script src="signal-wave.js?v=35"></script></body></html>

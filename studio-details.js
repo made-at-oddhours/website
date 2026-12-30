@@ -115,11 +115,21 @@
 
   const toggle=document.querySelector('.studio-menu'),panel=document.getElementById('studioMenu');
   if(toggle&&panel){
-    function set(open){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close studio menu':'Open studio menu');panel.hidden=!open}
-    toggle.addEventListener('click',()=>set(panel.hidden));
-    panel.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
-    document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!e.target.closest('.menu-wrap'))set(false)});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){set(false);toggle.focus()}})
+    let closeTimer=0;
+    const isOpen=()=>toggle.getAttribute('aria-expanded')==='true';
+    function set(open){
+      clearTimeout(closeTimer);
+      toggle.setAttribute('aria-expanded',String(open));
+      const th=document.documentElement.lang==='th';
+      toggle.setAttribute('aria-label',open?(th?'ปิดเมนู':'Close studio menu'):(th?'เปิดเมนู':'Open studio menu'));
+      if(open){panel.hidden=false;panel.inert=false;panel.classList.remove('paper-closing');panel.classList.remove('paper-opening');void panel.offsetWidth;panel.classList.add('paper-opening')}
+      else{panel.inert=true;panel.classList.remove('paper-opening');if(reduce.matches){panel.hidden=true;return}panel.classList.add('paper-closing');closeTimer=setTimeout(()=>{panel.hidden=true;panel.classList.remove('paper-closing')},220)}
+    }
+    toggle.addEventListener('click',()=>set(!isOpen()));
+    panel.addEventListener('click',e=>{if(e.target.closest('a')&&isOpen())set(false)});
+    document.addEventListener('pointerdown',e=>{if(isOpen()&&!e.target.closest('.menu-wrap'))set(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);toggle.focus()}});
+
   }
   const hint=document.getElementById('signalHint');
   if(hint){

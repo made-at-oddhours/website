@@ -21,33 +21,10 @@
     const a=active.get(el);if(a)cancelAnimationFrame(a.raf);
     active.delete(el);el.classList.remove('is-decoding');p.overlay.hidden=true;p.overlay.replaceChildren()
   }
-  // Thai needs a whole-word reveal: keep its shaped label intact, overlay only signal glyphs.
-  function decodeThai(el,p,duration){
-    const rect=el.getBoundingClientRect(),count=Math.max(4,Math.min(16,Math.round(rect.width/8)));
-    const parts=[];
-    for(let i=0;i<count;i++){
-      const part=document.createElement('span');
-      part.className='decode-glyph unlocked';part.textContent=pick();
-      part.style.left=(rect.width*i/count)+'px';p.overlay.append(part);parts.push(part)
-    }
-    p.overlay.hidden=false;el.classList.add('is-decoding');
-    const start=performance.now(),state={raf:0};let last=-Infinity;
-    active.set(el,state);
-    function tick(now){
-      if(active.get(el)!==state)return;
-      if(reduce.matches||now-start>=duration*.82){stopDecode(el);return}
-      if(now-last>=58){last=now;parts.forEach(part=>part.textContent=pick())}
-      state.raf=requestAnimationFrame(tick)
-    }
-    state.raf=requestAnimationFrame(tick)
-  }
   function decode(el,duration=480){
     if(!el||reduce.matches||!el.getClientRects().length)return;
     stopDecode(el);
-    const p=prepare(el);
-    const thai=el.hasAttribute('data-decode-thai')&&/[\u0e00-\u0e7f]/.test(p.label);
-    if(thai&&typeof Intl.Segmenter!=='function'){decodeThai(el,p,duration);return}
-    const chars=thai?Array.from(new Intl.Segmenter('th',{granularity:'grapheme'}).segment(p.label),v=>v.segment):Array.from(p.label);
+    const p=prepare(el),chars=Array.from(p.label);
     if(!p.original.firstChild||!chars.length)return;
     const base=el.getBoundingClientRect(),range=document.createRange();
     let offset=0;
@@ -87,7 +64,7 @@
   all.filter(x=>x.dataset.decode==='hover').forEach(el=>{
     const trigger=el.closest('a,button')||el;
     let last=0;
-    const run=()=>{const now=performance.now();if(now-last<350)return;last=now;decode(el,trigger.classList.contains('support-link')?560:400)};
+    const run=()=>{const now=performance.now();if(now-last<350)return;last=now;decode(el,400)};
     trigger.addEventListener('pointerenter',run);
     trigger.addEventListener('focus',run)
   });
