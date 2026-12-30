@@ -9,7 +9,7 @@
  const title=document.querySelector('.studio-title');if(title)title.innerHTML='อย่าจำกัดตัวเอง<br>ไว้ในกรอบ';const copy=document.querySelector('.studio-copy>p');if(copy)copy.innerHTML='พื้นที่เล็ก ๆ สำหรับงานออกแบบ<br>และไอเดียที่อยากลองทำจริง';const note=document.querySelector('.studio-note');if(note)note.innerHTML='สิ่งดี ๆ อาจเกิดขึ้น<wbr><span class="ink-underline">ระหว่างงม</span>';
  const tagline=document.querySelector('.case-tagline');if(tagline)tagline.innerHTML='<span class="keep">ทุกการผจญภัย</span><wbr><span class="keep">ต้องการเพื่อนคู่ใจ</span>';
  const galleryTitle=document.querySelector('.experience-title');if(galleryTitle)galleryTitle.innerHTML='<span class="keep">ตัวช่วยสำหรับ</span><wbr><span class="keep">การผจญภัยในทุกวัน</span>';
- document.querySelectorAll('[data-decode]').forEach(el=>{if(/[\u0e00-\u0e7f]/.test(el.textContent))el.removeAttribute('data-decode')})
+ document.querySelectorAll('[data-decode]').forEach(el=>{if(/[\u0e00-\u0e7f]/.test(el.textContent)&&!el.hasAttribute('data-decode-thai'))el.removeAttribute('data-decode')})
  }
  document.querySelectorAll('[data-site-language]').forEach(b=>{b.textContent=lang==='th'?'EN':'TH';b.setAttribute('aria-label',lang==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย');b.addEventListener('click',()=>{try{localStorage.setItem('odd-hours-lang',lang==='th'?'en':'th');sessionStorage.setItem('odd-no-intro','1')}catch{}location.reload()})});
 })();
