@@ -212,6 +212,36 @@
     font-size:11px!important;line-height:1.35!important;
   }
 }
+/* Gallery optical alignment: the implicit grid track used to shrink to its
+   contents because the original flex justify-content was flex-start. */
+#downloads .case-download-panel {
+  grid-template-columns:minmax(0,1fr);
+  justify-content:stretch;
+  justify-items:center;
+}
+#downloads .download-identity,
+#downloads .download-pet-group,
+#downloads .download-release-meta { justify-self:center; }
+@media(max-width:640px) {
+  #downloads .case-download-panel {
+    padding:10px clamp(9px,3.3vw,14px) 14px;
+  }
+}
+/* Playground: on a single-column screen, lead with one consistent left rail. */
+@media(max-width:750px) {
+  #playground .lab-intro {
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;gap:8px;margin-bottom:20px;
+  }
+  #playground .lab-intro p {
+    justify-self:start;text-align:left;max-width:100%;
+    line-height:1.5;text-wrap:pretty;
+  }
+  #playground .native-playground { padding-top:20px; }
+  #playground .native-tabs button {
+    padding-inline:12px;
+  }
+}
 </style>
 </head>
 <body class="case-page">
@@ -244,7 +274,7 @@
   <section class="case-section case-text-grid"><div><span class="metadata">THE IDEA</span><h2>Less searching.<br>More adventuring.</h2></div><div data-print-group><p data-print>As a solo player, I often found myself switching between guides, the wiki and different sources of information. I wanted to make those little things easier.</p><p data-print>CAMPANION brings useful information together in one place, from daily activities and boss references to loot and personal wishlists. The goal is to help players find information, not to automate gameplay or give anyone an unfair advantage.</p></div></section>
 
   <section class="case-section interactive-lab" id="playground" aria-labelledby="playground-title">
-    <div class="lab-intro"><div><span class="metadata">INTERACTIVE DEMO</span><h2 id="playground-title">Play with CAMPANION.</h2></div><p>Try the original tools right here. No download or game connection needed.</p></div>
+    <div class="lab-intro"><div><span class="metadata">INTERACTIVE DEMO</span><h2 id="playground-title">The Playground.</h2></div><p>Try the original tools right here. No download or game connection needed.</p></div>
     <div class="native-playground">
       <div class="native-picker">
         <div class="metadata native-picker-meta">CAMPANION / GUIDE</div>
@@ -321,7 +351,7 @@
   <div class="case-shot-dialog-stage"><img id="caseShotZoomImage" alt="" decoding="async"></div>
 </dialog>
 <span id="signalHint" class="signal-hint" aria-hidden="true">+ CLICK</span><canvas id="themeTransition" aria-hidden="true" hidden></canvas>
-<script src="language.js?v=hotfix1.0.1-preview8"></script><script src="case.js?v=26"></script><script src="motion.js"></script><script src="theme-transition.js?v=26"></script>
+<script src="language.js?v=hotfix1.0.1-preview8"></script><script>if(document.documentElement.lang==="th"){document.getElementById("playground-title").textContent="ห้องทดลอง";}</script><script src="case.js?v=26"></script><script src="motion.js"></script><script src="theme-transition.js?v=26"></script>
 <script src="studio-details.js?v=hotfix1.0.1-preview4"></script><script src="studio-extras.js?v=hotfix1.0.1-preview6"></script><script src="campanion-lab.js?v=16"></script><script src="signal-wave.js?v=hotfix-hoptic01"></script>
 <script src="campanion-pet.js?v=hotfix1.0.1-preview6"></script>
 <script src="hooman.js?v=hotfix1.0.1-preview6"></script><script src="cassette-player.js?v=hotfix1.0.1-preview7"></script><script src="mobile-feedback.js?v=hotfix-hoptic01"></script><script id="campanion-release-script">
