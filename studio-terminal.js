@@ -36,17 +36,12 @@
  }
  // Momentary, self-contained data corruption on the small screen. No flashing
  // full-screen field; it dissolves back into the output in under 300 ms.
- function tapHaptic(ms){
-  if(!reduce.matches&&!document.hidden&&matchMedia('(pointer:coarse)').matches&&typeof navigator.vibrate==='function'){
-   try{navigator.vibrate(ms)}catch{}
-  }
- }
  function bootGlitch(gen){
   if(reduce.matches||!glitch||!stage)return Promise.resolve();
   const ctx=glitch.getContext('2d');if(!ctx)return Promise.resolve();
   if(userRun){
    userRun=false;
-   impactHaptic=true;tapHaptic(45);
+   impactHaptic=true;
   }
   const serial=++bootSerial,w=Math.max(1,Math.round(stage.clientWidth)),h=Math.max(1,Math.round(stage.clientHeight));
   glitch.width=w;glitch.height=h;glitch.hidden=false;stage.classList.add('is-booting');
@@ -106,7 +101,7 @@
    const tilt=[-7,5,-3,7,-5,4,2,-6,3,5,-7,3][index%12],startX=Math.max(-x,Math.min(fw-x-w,(index%2?44:-35)));
    if(!reduce.matches){
     const motion=el.animate([{transform:'translate('+startX+'px,'+(-y-h-22)+'px) rotate('+(tilt*3)+'deg)',opacity:0},{transform:'translate(0,1px) rotate('+tilt+'deg)',opacity:1,offset:.78},{transform:'translate(0,-7px) rotate('+(-tilt*.4)+'deg)',offset:.90},{transform:'translate(0,0) rotate('+tilt+'deg)',opacity:1}],{duration:615+(index%4)*34,easing:'cubic-bezier(.35,.06,.68,1)',fill:'forwards'});
-    animations.push(motion);const impact=615+(index%4)*34;setTimeout(()=>{if(el.isConnected){el.classList.add('frame-broken');if(index===0&&impactHaptic){impactHaptic=false;tapHaptic(65)}impactSound(index)}},impact*.79);
+    animations.push(motion);const impact=615+(index%4)*34;setTimeout(()=>{if(el.isConnected){el.classList.add('frame-broken');if(index===0&&impactHaptic){impactHaptic=false;window.OddHoursHaptics?.terminalImpact()}impactSound(index)}},impact*.79);
    }else{el.style.transform='rotate('+tilt+'deg)';el.classList.add('frame-broken')}
 
  }

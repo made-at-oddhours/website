@@ -290,6 +290,7 @@ function g200Finish(){
  if(action==='once')g200ApplySingle(G199,result);
  G199.result=result;G199.fxFresh=g200MotionOn();
  g203ResultSfx(result);
+ window.OddHoursHaptics?.refineResult(result.kind);
  g199Refresh(action==='route'?'[data-r199-action="route"]':!G199.simBroken&&g200Current()<10?'[data-r199-action="once"]':'[data-r199-action="reset"]');
 }
 function g200Begin(action){

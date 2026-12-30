@@ -2,7 +2,7 @@
  'use strict';
  const canvas=document.getElementById('signalWave'),root=document.documentElement,ctx=canvas?.getContext('2d');if(!ctx)return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),welcome=document.getElementById('welcome'),casePage=document.body.classList.contains('case-page');
- let w=innerWidth,h=innerHeight,dpr=1,raf=0,waves=[],wake=null,lastMove=0,scrollTime=-Infinity,scrollPoint=0,lastY=scrollY,hold=null,releaseTrail=null,lastTouchHaptic=-Infinity;
+ let w=innerWidth,h=innerHeight,dpr=1,raf=0,waves=[],wake=null,lastMove=0,scrollTime=-Infinity,scrollPoint=0,lastY=scrollY,hold=null,releaseTrail=null;
  const code='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789{}[]<>/+-.:#_=%*?@',dog=['woof','awoo','bak bak','hooman'];
  const hash=(x,y,seed)=>{let v=Math.imul(x+71,374761393)^Math.imul(y+19,668265263)^Math.imul(seed+3,1274126177);v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967296};
  const allowed=e=>!reduce.matches&&(!welcome||welcome.hidden)&&!e.target.closest?.('button,a,input,textarea,select,summary,label,dialog,.studio-terminal,.studio-dock');
@@ -84,7 +84,6 @@
  }
  function schedule(){if(!raf)raf=requestAnimationFrame(draw)}
  document.addEventListener('pointerdown',e=>{if(!allowed(e)||e.button!==0)return;waves.push({x:e.clientX,y:e.clientY,time:performance.now(),seed:Math.floor(Math.random()*1000),max:Math.min(1580,Math.max(520,Math.hypot(w,h)*.76))});if(waves.length>(w<700?1:2))waves.shift();
- if(e.pointerType==='touch'&&!document.hidden&&performance.now()-lastTouchHaptic>180){lastTouchHaptic=performance.now();if(typeof navigator.vibrate==='function'){try{navigator.vibrate(26)}catch{}}}
  if(e.pointerType==='mouse')hold={x:e.clientX,y:e.clientY,time:performance.now(),id:e.pointerId};schedule()},{passive:true});
  function endHold(e){if(!hold||e&&e.pointerId!==hold.id)return;if(performance.now()-hold.time>290)releaseTrail={...hold,released:performance.now()};hold=null;schedule()}
  document.addEventListener('pointerup',endHold,{passive:true});document.addEventListener('pointercancel',endHold,{passive:true});addEventListener('blur',()=>endHold());

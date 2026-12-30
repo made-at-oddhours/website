@@ -112,6 +112,7 @@
     if(welcome.hidden||mobileEntering)return;
     cancelHold();useTouchEntrance();measureAnchor();arm();if(welcome.hidden)return;
     mobileEntering=true;mobileStart=performance.now();
+    window.OddHoursHaptics?.introReady();
     welcome.classList.add('is-mobile-entering');
     entryProgress=0;entryTarget=1;entryDirty=true;schedule();
     // Escape hatch for an unusually slow, interrupted, or backgrounded device.
