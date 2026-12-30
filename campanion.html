@@ -20,7 +20,96 @@
   <meta name="twitter:image" content="https://by-oddhours.pages.dev/assets/odd-hours-social-midnight.jpg">
   <meta name="twitter:image:alt" content="ODD HOURS. Made outside the usual hours. A pixel art studio desk under a midnight sky.">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('odd-hours-theme')||'dark'}catch(e){};try{const r=JSON.parse(sessionStorage.getItem('odd-route')||'null');if(r&&r.path===location.pathname&&Date.now()-r.time<12000&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('route-arriving');document.documentElement.dataset.routeTone=r.tone}}catch(e){}</script>
-  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1-preview8"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1-preview9"><link rel="stylesheet" href="campanion-release.css?v=2">
+  <link rel="icon" href="assets/odd-hours-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=hotfix1.0.1-preview8"><link rel="stylesheet" href="campanion-lab.css?v=hotfix1.0.1-preview9"><style id="campanion-release-styles">
+/* Download-card details only: keep the original artwork, card and primary button. */
+#downloads .download-release-meta {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+#downloads .download-release-info {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  max-width: 100%;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: center;
+}
+#downloads .download-release-info [hidden] { display: none; }
+#downloads .download-release-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 4px;
+  max-width: 100%;
+  text-align: center;
+}
+#downloads .download-release-type,
+#downloads #campanion-release-date { white-space: normal; }
+
+#downloads .download-release-type {
+  font: 10px/1.35 ui-monospace,Consolas,monospace;
+  letter-spacing: .04em;
+  color: var(--muted);
+}
+#downloads #campanion-release-date {
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#downloads .download-game-patch { font-size:10px; opacity:.88; }
+#downloads .download-release-meta .download-addons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  margin-top: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  color: var(--muted);
+  background: transparent;
+}
+#downloads .download-release-meta .download-addons[data-status="available"] {
+  border-color: #56595c;
+  color: #c8c9cb;
+  background: #303234;
+}
+#downloads .download-addons[data-status="available"]:is(:hover,:focus-visible) {
+  background: #3a3d40;
+  border-color: #86898c;
+  color: #eeeef0;
+}
+[data-theme=light] #downloads .download-release-meta .download-addons[data-status="available"] {
+  background: #e7e7e7;
+  border-color: #b3b3b3;
+  color: #4a4a4a;
+}
+[data-theme=light] #downloads .download-addons[data-status="available"]:is(:hover,:focus-visible) {
+  background: #dadada;
+  color: #292929;
+  border-color: #8d8d8d;
+}
+/* Keep desktop proportions; only allow more room at narrower widths. */
+@media(max-width:960px) {
+  #downloads .case-download-panel { min-height: 290px; }
+}
+@media(max-width:640px) {
+  #downloads .case-download-panel { min-height: 260px; }
+  #downloads .download-release-info { font-size: 10px; }
+  #downloads .download-release-meta { gap: 5px; }
+}
+</style>
 </head>
 <body class="case-page">
 <div id="routeCurtain" aria-hidden="true"><canvas></canvas><div class="route-console"><pre class="route-name">&gt; render();</pre><span class="route-caret" aria-hidden="true"></span></div></div>
@@ -82,17 +171,20 @@
       <figure class="case-shot" data-tone="clay"><button type="button" class="case-shot-image" aria-pressed="false"><img loading="lazy" src="assets/forge.webp" alt="CAMPANION Forge" width="448" height="1118"><span class="shot-tag"><span class="shot-tag-dot" aria-hidden="true">+</span> <span>Forge</span></span></button><figcaption><strong>Forge</strong>Try equipment upgrades without spending in-game coins.</figcaption></figure>
       <figure class="case-download" id="downloads"><div class="case-download-panel">
         <div class="download-identity"><img class="download-logo" src="assets/pet/camp-icon-v101r2-128.png" alt="CAMPANION icon" width="128" height="128">
-        <span class="download-version" id="campanion-release-version">FULL INSTALLER</span></div>
+        <span class="download-version" id="campanion-release-version">v1.0.3</span></div>
         <div class="download-pet-group" data-pose="sleep">
           <div class="download-pet" aria-hidden="true"><img src="assets/pet/pet-sleep.webp" alt=""><span class="download-pet-atlas"></span><span class="download-woof"><i>woof!</i><i>woof!</i><i>woof!</i><b>+</b></span></div>
           <a class="download-main" href="https://github.com/made-at-oddhours/campanion/releases/latest/download/CAMPANION-LATEST.zip" download><span id="campanion-download-label">Download</span><svg class="download-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
         </div>
         <div class="download-release-meta">
           <div class="download-release-info" aria-live="polite">
-            <span id="campanion-release-date">Latest update</span>
-            <span id="campanion-game-patch" hidden></span>
+            <div class="download-release-line">
+              <span class="download-release-type" id="campanion-release-type">FULL INSTALLER :</span>
+              <span id="campanion-release-date">Latest update [ 30.12.26 ]</span>
+            </div>
+            <span class="download-game-patch" id="campanion-game-patch">Night Camp v0.3.159</span>
           </div>
-          <a class="download-addons" id="campanion-patch-link" href="https://github.com/made-at-oddhours/campanion/releases/latest" target="_blank" rel="noopener noreferrer" title="For existing installations">Update patch ↗</a>
+          <a class="download-addons" id="campanion-patch-link" href="https://github.com/made-at-oddhours/campanion/releases/latest" target="_blank" rel="noopener noreferrer" title="For existing installations" data-status="available">Already installed? Update</a>
         </div>
       </div><figcaption><strong>CAMPANION</strong><span>Download the extension</span></figcaption></figure>
     </div>
@@ -129,4 +221,103 @@
 <script src="language.js?v=hotfix1.0.1-preview8"></script><script src="case.js?v=26"></script><script src="motion.js"></script><script src="theme-transition.js?v=26"></script>
 <script src="studio-details.js?v=hotfix1.0.1-preview4"></script><script src="studio-extras.js?v=hotfix1.0.1-preview6"></script><script src="campanion-lab.js?v=16"></script><script src="signal-wave.js?v=hotfix-hoptic01"></script>
 <script src="campanion-pet.js?v=hotfix1.0.1-preview6"></script>
-<script src="hooman.js?v=hotfix1.0.1-preview6"></script><script src="cassette-player.js?v=hotfix1.0.1-preview7"></script><script src="mobile-feedback.js?v=hotfix-hoptic01"></script><script src="campanion-release.js?v=2"></script></body></html>
+<script src="hooman.js?v=hotfix1.0.1-preview6"></script><script src="cassette-player.js?v=hotfix1.0.1-preview7"></script><script src="mobile-feedback.js?v=hotfix-hoptic01"></script><script id="campanion-release-script">
+// CAMPANION's public GitHub release. The download URL is permanently stable.
+(() => {
+  'use strict';
+  const card = document.getElementById('downloads');
+  if (!card) return;
+  const button = card.querySelector('.download-main');
+  const label = document.getElementById('campanion-download-label');
+  const version = document.getElementById('campanion-release-version');
+  const type = document.getElementById('campanion-release-type');
+  const date = document.getElementById('campanion-release-date');
+  const game = document.getElementById('campanion-game-patch');
+  const patch = document.getElementById('campanion-patch-link');
+  if (![button,label,version,type,date,game,patch].every(Boolean)) return;
+  const base = 'https://github.com/made-at-oddhours/campanion/releases/latest';
+  const stable = base + '/download/CAMPANION-LATEST.zip';
+  const api = 'https://api.github.com/repos/made-at-oddhours/campanion/releases/latest';
+  const th = document.documentElement.lang.toLowerCase().startsWith('th');
+  const tr = (en,thai) => th ? thai : en;
+  const versionPattern = /^v?\d+\.\d+\.\d+(?:[.-][a-z0-9.-]+)?$/i;
+  const datePattern = /\b(\d{2}\.\d{2}\.\d{2})\b/;
+  const snapshot = {version:'v1.0.3',date:'30.12.26',game:'v0.3.159',full:true,patch:true};
+  const cacheKey = 'campanion-latest-public-release-v3';
+  let known = snapshot;
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+    if(cached && versionPattern.test(cached.version) && (!cached.date || /^\d{2}\.\d{2}\.\d{2}$/.test(cached.date)) &&
+       (!cached.game || versionPattern.test(cached.game)) && typeof cached.full==='boolean' && typeof cached.patch==='boolean') {
+      known=cached;
+    }
+  } catch {}
+
+  function releaseDate(r) {
+    const titleDate = String(r.name || '').match(datePattern);
+    if (titleDate) return titleDate[1];
+    for (const a of (Array.isArray(r.assets) ? r.assets : [])) {
+      const d = String(a.name || '').match(/^CAMPANION-PATCH-(\d{2}\.\d{2}\.\d{2})\.zip$/i);
+      if (d) return d[1];
+    }
+    const p = new Date(r.published_at || '');
+    if (!Number.isFinite(p.valueOf())) return '';
+    const parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'2-digit'}).formatToParts(p);
+    return ['day','month','year'].map(t=>parts.find(x=>x.type===t)?.value || '').join('.');
+  }
+  function gamePatch(r) {
+    const body = String(r.body || '');
+    const m = body.match(/<!--\s*campanion-game-patch\s*:\s*(v?\d+\.\d+\.\d+(?:[-.][a-z0-9]+)?)\s*-->/i)
+           || body.match(/(?:Latest\s+game\s+patch|Night\s+Camp(?:\s+game)?\s+patch|Game\s+patch)\s*[:(]?\s*(v?\d+\.\d+\.\d+(?:[-.][a-z0-9]+)?)/i);
+    if (!m) return '';
+    return m[1].toLowerCase().startsWith('v') ? m[1] : 'v'+m[1];
+  }
+  function parse(r) {
+    if (!r || r.draft || r.prerelease || !versionPattern.test(String(r.tag_name || ''))) throw Error('Invalid release');
+    const assets = Array.isArray(r.assets) ? r.assets : [];
+    const usable = a => (!a.state || a.state === 'uploaded') && Number(a.size)>0;
+    return {version:r.tag_name,date:releaseDate(r),game:gamePatch(r),
+      full:assets.some(a=>a.name === 'CAMPANION-LATEST.zip' && usable(a)),
+      patch:assets.some(a=>/^CAMPANION-PATCH-.*\.zip$/i.test(String(a.name || '')) && usable(a))};
+  }
+  function paint(info, verified) {
+    version.textContent = info.version;
+    type.textContent = info.full ? 'FULL INSTALLER :' : tr('FULL INSTALLER PENDING :','รอไฟล์ติดตั้งเต็ม :');
+    button.href = info.full ? stable : base;
+    if(info.full) button.setAttribute('download',''); else button.removeAttribute('download');
+    label.textContent = info.full ? tr('Download','ดาวน์โหลด') : tr('View latest release','ดูอัปเดตล่าสุด');
+    const prefix=verified ? tr('Latest update','อัปเดตล่าสุด') : tr('Last known update','อัปเดตที่ยืนยันล่าสุด');
+    date.textContent = prefix + (info.date ? ' [ '+info.date+' ]' : '');
+    date.title=verified ? '' : tr('Live check unavailable. Download still follows GitHub’s latest release.','ยังเช็กข้อมูลสดไม่ได้ แต่ลิงก์ดาวน์โหลดยังอ้างอิง Release ล่าสุดบน GitHub');
+    game.textContent = info.game ? 'Night Camp '+info.game : '';
+    game.hidden = !info.game;
+    patch.href=base;
+    patch.setAttribute('data-status',info.patch?'available':'unavailable');
+    patch.textContent=info.patch ? tr('Already installed? Update','ติดตั้งแล้ว? อัปเดต') : tr('View release','ดู Release');
+    patch.title=info.patch ? tr('Update your existing installation to '+info.version+'; follow the patch requirements','อัปเดตตัวที่ติดตั้งไว้เป็น '+info.version+' โปรดตรวจรุ่นที่ต้องมีก่อนอัปเดต') : tr('No patch attached to this release','Release นี้ยังไม่มีแพตช์');
+  }
+  let running = false, lastCheck = 0;
+  async function refresh() {
+    if (running || Date.now()-lastCheck < 120000) return;
+    running = true; lastCheck = Date.now();
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),8000);
+    try {
+      const response = await fetch(api,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache',signal:controller.signal,credentials:'omit'});
+      if (!response.ok) throw Error('Release lookup unavailable');
+      known = parse(await response.json());
+      try {localStorage.setItem(cacheKey,JSON.stringify(known))} catch {}
+      paint(known,true);
+    } catch {
+      // The present design and last-known release remain visible even offline.
+      // The primary URL continues to route to GitHub's latest full installer.
+      paint(known,false);
+    } finally { clearTimeout(timeout); running = false; }
+  }
+  // Render the shipped snapshot immediately, then confirm the latest public release.
+  paint(known,known===snapshot);
+  refresh();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
+  window.addEventListener('focus',refresh);
+})();
+</script></body></html>
