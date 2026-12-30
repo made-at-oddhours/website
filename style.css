@@ -848,3 +848,21 @@ html[lang=en] .fall-word:nth-child(n){font-size:clamp(12px,1.05vw,14px);line-hei
  html[lang=en] .terminal-result{font-size:14px;line-height:1.5}
  html[lang=en] .fall-word:nth-child(n){font-size:12px}
 }
+
+/* V1.1 — true medium and semibold faces; preserve size, palette and geometry. */
+@font-face{font-family:OddDisplay;src:url('campanion-original/fonts/Prompt-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:OddDisplay;src:url('campanion-original/fonts/Prompt-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+.brand,.footer-brand,.entry-brand{font-family:OddDisplay,OddThai,Arial,sans-serif;font-weight:500;letter-spacing:-.035em}
+.footer-brand strong{font-weight:inherit}
+.hero h1,.project-name h3,.case-heading h1,.info-intro h1{font-family:OddDisplay,OddThai,Arial,sans-serif;font-weight:600;letter-spacing:-.06em}
+.hero h1{line-height:.89}
+.hero h1>span+span{margin-top:.04em}
+.studio-title{font-family:OddDisplay,OddThai,Arial,sans-serif;font-weight:500}
+html[lang=th] .studio-manifesto .studio-title{font-family:OddThai,OddDisplay,Arial,sans-serif;font-weight:500;letter-spacing:0}
+html[lang=th] .info-intro h1{font-family:OddThai,OddDisplay,Arial,sans-serif;font-weight:500;letter-spacing:0}
+html[lang=th] .owner-copy .owner-lede{font-weight:450;line-height:1.72}
+html[lang=th] .case-heading .case-tagline{font-weight:450;line-height:1.5;letter-spacing:0}
+.visitor-counter{display:inline-flex;align-items:center;justify-self:end;gap:7px;grid-column:1/-1;font:400 11px/1.4 ui-monospace,SFMono-Regular,Consolas,OddThai,monospace;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+.visitor-counter::before{content:"";width:5px;height:5px;background:currentColor;opacity:.65}
+.visitor-counter output{color:var(--ink)}
+@media(max-width:600px){.visitor-counter{grid-row:3;justify-self:end}.hero h1{line-height:.91}}
