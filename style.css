@@ -1062,8 +1062,8 @@ html[lang=th] .terminal-result{line-height:1.63;letter-spacing:0}
 
 /* ODD HOURS. — accent preferences, layered on the complete HOPTIC01 source.
    Preserve the original light CRT, sunset project plate and layout. */
-:root{--accent:#C8FF45;--accent-strong:var(--accent);--studio-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M5 0H7V5H12V7H7V12H5V7H0V5H5Z' fill='%23C8FF45' shape-rendering='crispEdges'/%3E%3C/svg%3E") 6 6,crosshair}
-:root[data-theme=light]{--accent:#9b441c;--accent-strong:var(--accent);--studio-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M5 0H7V5H12V7H7V12H5V7H0V5H5Z' fill='%23B85126' shape-rendering='crispEdges'/%3E%3C/svg%3E") 6 6,crosshair}
+:root{--accent:#C8FF45;--accent-strong:var(--accent);--studio-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='M5 0H6V5H11V6H6V11H5V6H0V5H5Z' fill='%23C8FF45' shape-rendering='crispEdges'/%3E%3C/svg%3E") 5 5,crosshair}
+:root[data-theme=light]{--accent:#9b441c;--accent-strong:var(--accent);--studio-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='M5 0H6V5H11V6H6V11H5V6H0V5H5Z' fill='%23B85126' shape-rendering='crispEdges'/%3E%3C/svg%3E") 5 5,crosshair}
 @media(pointer:fine){
  body,body a,body button,body .screen-enter,body .welcome-bottom button{cursor:var(--studio-cursor)}
  body:not(.case-page) .hero-graphic .frame-star{cursor:var(--studio-cursor)}
@@ -1090,3 +1090,24 @@ body:not(.case-page) .top nav a[aria-current=page]{text-decoration-color:var(--a
 body:not(.case-page) .studio-dock a[aria-current=location]{box-shadow:inset 0 0 0 1px var(--line),inset 0 -1px 0 var(--accent)}
 [data-theme=light] body:not(.case-page) .studio-dock a[aria-current=location]{box-shadow:inset 0 0 0 1px var(--control-line),inset 0 -1px 0 var(--accent)}
 body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
+
+/* CAMPANION case study — extend the existing Home sunset project plate.
+   The product screen images and illustrated campsite are unchanged. */
+:root[data-theme=light] .case-page .case-cover{
+ background:linear-gradient(180deg,#c3b6c5 0%,#d4b8be 34%,#e3c1b6 68%,#edcdb1 100%)!important;
+ border-color:#9f9690!important;
+}
+:root[data-theme=light] .case-page .case-cover::before{
+ background:radial-gradient(ellipse at 50% 96%,#e4a97455,transparent 68%),radial-gradient(circle,#71636029 1px,transparent 1px) 0 0/16px 16px;
+ opacity:.77;
+}
+:root[data-theme=light] .case-page .case-cover .project-art-meta{color:#45403c}
+:root[data-theme=light] .case-page .case-cover .project-corner{border-color:#554c45;opacity:.8}
+
+
+/* Daylight sunset accents — highlighted phrase and case index only. */
+:root[data-theme=light] .terminal-stage .terminal-underline{color:#AD3910}
+:root[data-theme=light] .case-page .case-heading .case-index{
+ color:#AD3910!important;
+ border-left-color:#DD7141;
+}
