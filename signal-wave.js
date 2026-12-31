@@ -8,7 +8,7 @@
  const allowed=e=>!reduce.matches&&(!welcome||welcome.hidden)&&!e.target.closest?.('button,a,input,textarea,select,summary,label,dialog,.studio-terminal,.studio-dock');
  function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.imageSmoothingEnabled=false;draw(performance.now())}
  function draw(now){raf=0;ctx.clearRect(0,0,w,h);if(reduce.matches)return;
-  const dark=root.dataset.theme==='dark',ink=dark?'#f4f1e9':'#272925',accent=casePage?(dark?'#a8decc':'#245c4c'):(dark?'#80EF16':'#A43D13');
+  const dark=root.dataset.theme==='dark',ink=dark?'#f4f1e9':'#272925',accent=casePage?(dark?'#a8decc':'#245c4c'):(dark?'#C8FF45':'#BD5033');
   // A large, filled signal bloom: crisp letters across the wave interior,
   // uneven expanding edges and a broad, softly dissolving wake. Draw at
   // native canvas resolution; no blur, glow filter or low-res upscaling.
