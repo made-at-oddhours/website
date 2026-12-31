@@ -8,12 +8,12 @@
  const allowed=e=>!reduce.matches&&(!welcome||welcome.hidden)&&!e.target.closest?.('button,a,input,textarea,select,summary,label,dialog,.studio-terminal,.studio-dock');
  function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.imageSmoothingEnabled=false;draw(performance.now())}
  function draw(now){raf=0;ctx.clearRect(0,0,w,h);if(reduce.matches)return;
-  const dark=root.dataset.theme==='dark',ink=dark?'#f4f1e9':'#272925',accent=casePage?(dark?'#a8decc':'#245c4c'):(dark?'#C8FF45':'#BD5033');
+  const dark=root.dataset.theme==='dark',ink=dark?'#f4f1e9':'#898780',accent=casePage?(dark?'#a8decc':'#245c4c'):(dark?'#C8FF45':'#b85126');
   // A large, filled signal bloom: crisp letters across the wave interior,
   // uneven expanding edges and a broad, softly dissolving wake. Draw at
   // native canvas resolution; no blur, glow filter or low-res upscaling.
   const compact=w<700||(w<1000&&matchMedia("(pointer:coarse)").matches);
-  const duration=2450,cell=18,row=20,fontsize=compact?9:11,visibility=compact?.61:.671;
+  const duration=2450,cell=18,row=20,fontsize=compact?9:11,visibility=dark?(compact?.61:.671):(compact?.30:.35);
   waves=waves.filter(v=>now-v.time<duration);
   const glyphFont='500 '+fontsize+'px ui-monospace,SFMono-Regular,Consolas,monospace';
   ctx.font=glyphFont;ctx.textAlign='center';ctx.textBaseline='middle';
@@ -74,8 +74,8 @@
     ctx.font='500 9px ui-monospace,Consolas,monospace';
     for(let i=0;i<packets.length;i++){const a=i*Math.PI/4+angle,rr=radius*(i%2?.86:1);
      const xx=loop.x+Math.cos(a)*rr,yy=loop.y+Math.sin(a)*rr;
-     ctx.globalAlpha=active*(i%2?.38:.76);ctx.fillStyle=i===0?accent:ink;ctx.fillText(packets[i],xx,yy);
-     ctx.globalAlpha=active*.44;ctx.fillRect(Math.round(xx+Math.cos(a)*13),Math.round(yy+Math.sin(a)*13),2,2);
+     ctx.globalAlpha=active*(i%2?.38:.76)*(dark?1:.46);ctx.fillStyle=i===0?accent:ink;ctx.fillText(packets[i],xx,yy);
+     ctx.globalAlpha=active*.44*(dark?1:.46);ctx.fillRect(Math.round(xx+Math.cos(a)*13),Math.round(yy+Math.sin(a)*13),2,2);
     }
    }
    if(loop.released&&release<=0)releaseTrail=null;
