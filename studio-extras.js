@@ -229,8 +229,8 @@
     const distance=pointer?Math.hypot(x-pointer.x,y-pointer.y):Infinity,breeze=active?Math.exp(-distance*distance/(w*.21)**2)*(1-age)**.65:0,shift=breeze*Math.sin(now*.009+y*.04)*2.8;
     const moon=rr>g*1.025&&rr>b*1.06;
     const strength=Math.min(.95,((moon?.10:.07)+lum*(moon?1.34:1.03))*alpha*edge*bottom*(.66+n*.6)+breeze*.18);
-    ctx.globalAlpha=dark?strength:Math.min(.95,strength*1.32);
-    ctx.fillStyle=dark?(moon?'#eae5d7':'#a6d7c4'):(moon?'#FF956C':'#D94821');
+    ctx.globalAlpha=dark?strength:Math.min(.95,strength*1.20);
+    ctx.fillStyle=dark?(moon?'#eae5d7':'#a6d7c4'):(moon?'#A19E94':'#777872');
     const phase=breeze>.14?Math.floor(now/100):0,ch=tokens[Math.floor(hash(sx,sy,13+phase)*tokens.length)];
     if(ch!==' ')ctx.fillText(ch,x+shift,y+breeze*Math.sin(now*.007+x*.03)*1.2);
    }ctx.globalAlpha=1;if(active)raf=requestAnimationFrame(draw)

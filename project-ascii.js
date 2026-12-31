@@ -15,7 +15,7 @@
     if(w<10||h<10)return;
     const unit=w<430?5:7,cols=Math.ceil(w/unit),rows=Math.ceil(h/unit);
     const src=document.createElement('canvas');src.width=cols;src.height=rows;
-    const light=document.documentElement.dataset.theme==='light';const s=src.getContext('2d',{willReadFrequently:true});s.fillStyle=light?'#D8CDCA':'#242424';s.fillRect(0,0,cols,rows);
+    const light=document.documentElement.dataset.theme==='light';const s=src.getContext('2d',{willReadFrequently:true});s.fillStyle=light?'#d8bfc3':'#242424';s.fillRect(0,0,cols,rows);
     for(const img of images){
       const box=img.getBoundingClientRect(),x=(box.left-bounds.left)/unit,y=(box.top-bounds.top)/unit;
       const iw=box.width/unit,ih=box.height/unit;
@@ -24,7 +24,7 @@
     }
     let data;try{data=s.getImageData(0,0,cols,rows).data}catch{return}
     canvas.width=encoded.width=w;canvas.height=encoded.height=h;
-    if(light){const g=ectx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#C9C2C9');g.addColorStop(.52,'#D8CDCA');g.addColorStop(1,'#E8D3C1');ectx.fillStyle=g}else ectx.fillStyle='#202020';ectx.fillRect(0,0,w,h);
+    if(light){const g=ectx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c3b6c5');g.addColorStop(.34,'#d4b8be');g.addColorStop(.68,'#e3c1b6');g.addColorStop(1,'#edcdb1');ectx.fillStyle=g}else ectx.fillStyle='#202020';ectx.fillRect(0,0,w,h);
     ectx.textAlign='center';ectx.textBaseline='middle';ectx.font=(unit+1)+'px ui-monospace,Consolas,monospace';
     const alphabet=' .:;-=+*#%@';const base=31;
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){

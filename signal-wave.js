@@ -9,6 +9,9 @@
  function resize(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.imageSmoothingEnabled=false;draw(performance.now())}
  function draw(now){raf=0;ctx.clearRect(0,0,w,h);if(reduce.matches)return;
   const dark=root.dataset.theme==='dark',ink=dark?'#f4f1e9':'#898780',accent=casePage?(dark?'#a8decc':'#245c4c'):(dark?'#C8FF45':'#b85126');
+  // In light mode only, a few transient glyphs receive stronger neutral ink
+  // and the recognizable signal accent uses the studio's sunset family.
+  const clickAccent=dark?accent:'#D94821',selectedInk='#62635D';
   // A large, filled signal bloom: crisp letters across the wave interior,
   // uneven expanding edges and a broad, softly dissolving wake. Draw at
   // native canvas resolution; no blur, glow filter or low-res upscaling.
@@ -39,7 +42,9 @@
     // Bright, sharp transients with less intense letters in the wake.
     const alpha=Math.min(.96,strength*(.66+peak*.43))*visibility;
     const xx=Math.round(x+cell/2),yy=Math.round(y+row/2);
-    ctx.fillStyle=peak>.965?accent:ink;ctx.globalAlpha=alpha;
+    const colored=peak>.965,strong=!dark&&peak>.815&&!colored;
+    ctx.fillStyle=colored?clickAccent:strong?selectedInk:ink;
+    ctx.globalAlpha=dark?alpha:Math.min(.63,alpha*(colored?1.66:strong?1.30:1));
     if(peak<.009&&strength>.68){
      ctx.fillRect(xx-(compact?3:4),yy-(compact?4:5),compact?6:8,compact?8:10);ctx.globalAlpha=.92*fade*visibility;
      ctx.fillStyle=dark?'#242424':'#deddd9';
@@ -52,7 +57,9 @@
     const a=v.seed*.18+i*2.39996,dist=radius*(.28+hash(i,v.seed,2)*.69);
     const x=Math.round(v.x+Math.cos(a)*dist),y=Math.round(v.y+Math.sin(a)*dist);
     if(x<12||x>w-12||y<10||y>h-10)continue;
-    ctx.globalAlpha=fade*.92*Math.min(1,t*10)*visibility;ctx.fillStyle=i%3===0?accent:ink;
+    const colored=i%3===0;
+    ctx.globalAlpha=fade*.92*Math.min(1,t*10)*(dark?visibility:colored?(compact?.52:.61):visibility);
+    ctx.fillStyle=colored?clickAccent:ink;
     ctx.fillText(dog[(i+v.seed)%dog.length],x,y);
    }
    ctx.font=glyphFont;

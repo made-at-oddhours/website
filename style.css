@@ -1115,7 +1115,7 @@ body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
 /* Sunset Glass / Twilight Camp — daylight refinements only.
    Keep the original cursor, dark artwork, light CRT and project geometry. */
 :root[data-theme=light]{
- --sunset-glass:linear-gradient(180deg,#C9C2C9 0%,#D8CDCA 52%,#E8D3C1 100%);
+ --sunset-glass:linear-gradient(180deg,#c3b6c5 0%,#d4b8be 34%,#e3c1b6 68%,#edcdb1 100%);
  --sunset-signal:#D94821;
  --sunset-monitor:#FF7849;
  --sunset-text:#A83D24;
@@ -1124,8 +1124,8 @@ body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
 :root[data-theme=light] .case-page .case-cover{background:var(--sunset-glass)!important}
 :root[data-theme=light] #work .project-visual::before,
 :root[data-theme=light] .case-page .case-cover::before{
- background:radial-gradient(circle,#71636022 .75px,transparent .75px) 0 0/16px 16px;
- opacity:.58;
+ background:radial-gradient(ellipse at 50% 96%,#e4a97455,transparent 68%),radial-gradient(circle,#71636029 1px,transparent 1px) 0 0/16px 16px;
+ opacity:.77;
 }
 :root[data-theme=light] .terminal-stage .terminal-underline,
 :root[data-theme=light] .studio-note,
@@ -1133,7 +1133,7 @@ body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
 :root[data-theme=light] body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--sunset-text)}
 :root[data-theme=light] .terminal-dot{background:var(--sunset-signal)}
 :root[data-theme=light] .case-page .case-heading .case-index{
- color:var(--sunset-text)!important;
+ color:#454642!important;
  border-left-color:var(--sunset-signal);
 }
 /* The focus highlight belongs to the existing monitor, not the corner +. */
