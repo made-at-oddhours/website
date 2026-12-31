@@ -1354,3 +1354,87 @@ html[data-theme=light] #routeCurtain .route-caret{color:#33352F}
   min-height:var(--intro-control-height);min-width:44px;
  }
 }
+
+/* ODD HOURS — Reddish Orange / daylight accent system.
+   #E84908 is the exact signature hue for every existing daylight UI accent.
+   All neutral typography, Stone surfaces, artwork and dark mode stay intact. */
+:root[data-theme=light]{
+ --sunset-accent:#E84908;
+ --sunset-text:var(--sunset-accent);
+ --sunset-headline:var(--sunset-accent);
+ --sunset-hover:var(--sunset-accent);
+ --accent:var(--sunset-accent);
+ --accent-strong:var(--sunset-text);
+ --sunset-signal:var(--sunset-accent);
+ --sunset-mark:var(--sunset-accent);
+ --sunset-monitor:var(--sunset-accent);
+ --studio-cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 11 11'%3E%3Cpath d='M5 0H6V5H11V6H6V11H5V6H0V5H5Z' fill='%23E84908' shape-rendering='crispEdges'/%3E%3C/svg%3E") 5 5,crosshair;
+}
+/* Exact signature orange on editorial highlight and marks. */
+:root[data-theme=light] .terminal-stage .terminal-underline{color:var(--sunset-headline)}
+:root[data-theme=light] .terminal-stage .terminal-underline::after{background:var(--sunset-accent)}
+:root[data-theme=light] .terminal-run:hover,
+:root[data-theme=light] .studio-note{color:var(--sunset-text)}
+:root[data-theme=light] .terminal-dot,
+:root[data-theme=light] .terminal-stage .terminal-dot{background:var(--sunset-accent)}
+:root[data-theme=light] .terminal-stage .terminal-code-texture{color:var(--sunset-accent)}
+:root[data-theme=light] .terminal-stage .terminal-phosphor{
+ background:linear-gradient(180deg,transparent 0%,#E8490805 30%,#E849080E 48%,#E8490817 52%,#E8490808 62%,transparent 100%);
+}
+:root[data-theme=light] .terminal-stage.is-booting{
+ box-shadow:inset 0 0 20px #686b5766,inset 0 0 2px #E8490855;
+}
+:root[data-theme=light] .welcome-stage.touch-entry .screen-enter::after{
+ background:linear-gradient(0deg,transparent 0%,#E8490812 60%,#E8490821 100%);
+ box-shadow:inset 0 0 0 1px #E8490838,0 0 12px #E8490818;
+}
+/* The case header/index, navigation labels and route console retain their
+   approved Charcoal treatment. Only existing colored interactive accents
+   inherit Reddish Orange; screen images and gallery color tags remain original. */
+:root[data-theme=light] .case-page{
+ --case-accent:var(--sunset-accent);
+ --case-accent-ink:#181916;
+ --case-accent-text:var(--sunset-text);
+}
+:root[data-theme=light] .case-page .case-heading .case-index{
+ color:var(--editorial-charcoal)!important;
+ border-left-color:var(--editorial-charcoal);
+}
+:root[data-theme=light] .case-page .case-heading h1 .hero-dot{color:inherit}
+/* Color only — no revisions to the existing cassette or download layout. */
+:root[data-theme=light] .case-page .download-main{
+ background:var(--sunset-accent);color:#181916;border-color:var(--sunset-text);
+}
+:root[data-theme=light] .case-page .download-main:is(:hover,:focus-visible){
+ background:var(--sunset-hover);color:#181916;border-color:var(--sunset-text);
+}
+:root[data-theme=light] .case-page .cassette-progress input{accent-color:var(--sunset-accent)}
+:root[data-theme=light] .case-page .cassette-progress input::-webkit-slider-thumb{background:var(--sunset-accent)}
+:root[data-theme=light] .case-page .cassette-progress input::-moz-range-thumb{background:var(--sunset-accent)}
+
+/* FINAL 2026-12-31 — exact Reddish Orange, symmetric pixel plus.
+   Every arm has equal integer geometry. No size/color change to cursor. */
+:root{--odd-hours-final-patch:20261231-orange-exact;}
+.welcome-stage .entry-dot{
+ display:block;flex:0 0 8px;width:8px;height:8px;align-self:center;
+ color:var(--accent);background:currentColor;clip-path:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M3 0H5V3H8V5H5V8H3V5H0V3H3Z' fill='%23fff'/%3E%3C/svg%3E") center/8px 8px no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath d='M3 0H5V3H8V5H5V8H3V5H0V3H3Z' fill='%23fff'/%3E%3C/svg%3E") center/8px 8px no-repeat;
+ image-rendering:pixelated;
+}
+:root[data-theme=light] .welcome-stage .entry-dot{
+ color:#E84908;background-color:#E84908;
+}
+.welcome-stage .entry-frame .frame-star{
+ width:12px;height:12px;top:-6px;right:-6px;
+ background:var(--ink);clip-path:none;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0H8V4H12V8H8V12H4V8H0V4H4Z' fill='%23fff'/%3E%3C/svg%3E") center/12px 12px no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0H8V4H12V8H8V12H4V8H0V4H4Z' fill='%23fff'/%3E%3C/svg%3E") center/12px 12px no-repeat;
+ image-rendering:pixelated;
+}
+:root[data-theme=light] .terminal-stage .terminal-underline{
+ color:#E84908;
+}
+:root[data-theme=light] .terminal-stage .terminal-underline::after{
+ background:#E84908;
+}
