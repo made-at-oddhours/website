@@ -9,7 +9,7 @@
   if(!routeCanvas)return;
   const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2),ctx=routeCanvas.getContext('2d');
   routeCanvas.width=w*dpr;routeCanvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
-  ctx.font='9px '+mono;ctx.textAlign='center';ctx.textBaseline='middle';const ink=root.dataset.theme==='dark'?'#dbd8cc':'#30312b',accent=root.dataset.routeTone==='camp'?(root.dataset.theme==='dark'?'#a8decc':'#d75e28'):(root.dataset.theme==='dark'?'#e5b58b':'#60534b');ctx.fillStyle=ink;
+  ctx.font='9px '+mono;ctx.textAlign='center';ctx.textBaseline='middle';const dark=root.dataset.theme==='dark',ink=dark?'#dbd8cc':'#33352F',accent=dark?(root.dataset.routeTone==='camp'?'#a8decc':'#e5b58b'):ink;ctx.fillStyle=ink;
 
   const code='01{}[]+-//<>_#=.';
   for(let y=4;y<h;y+=9)for(let x=4;x<w;x+=9){const n=hash(x,y,4),d=Math.abs(y/h-(1-x/w)*.74-.12),band=Math.exp(-d*d*45);if(n<.48)continue;ctx.fillStyle=n>.88?accent:ink;ctx.globalAlpha=(.085+n*.14)*(.5+band*1.7);ctx.fillText(code[Math.floor(n*code.length)],x,y)}
@@ -239,4 +239,106 @@
   new ResizeObserver(resize).observe(forest);new MutationObserver(()=>{if(raf)cancelAnimationFrame(raf);draw()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
   forest.closest('.case-heading').addEventListener('pointermove',event=>{if(reduce.matches||event.pointerType!=='mouse')return;const r=forest.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)return;pointer={x:event.clientX-r.left,y:event.clientY-r.top};windAt=performance.now();if(!raf)raf=requestAnimationFrame(draw)},{passive:true});resize();
  }
+})();
+
+// CAMPANION exhibit: three actual product shots, no autoplay. The current
+// HTML stays intact on disk; this progressively upgrades its preview only.
+(()=>{
+ 'use strict';
+ const deck=document.querySelector('.case-cover .project-screens');
+ if(!deck||deck.classList.contains('is-coverflow'))return;
+ const original=[...deck.children].filter(el=>el.classList.contains('screen'));
+ if(original.length!==3||original.some(el=>!el.querySelector('img')))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)'),thai=document.documentElement.lang==='th';
+ const names=['Boss Hunt','Tonight','My Pack'];
+ let active=Math.max(0,original.findIndex(el=>el.classList.contains('main-screen')));
+ const cards=original.map((old,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className=old.className;
+  button.draggable=false;
+  button.setAttribute('aria-label',thai?'เลือกภาพ '+names[i]:'Select '+names[i]+' preview');
+  const img=old.querySelector('img');img.draggable=false;
+  button.append(img);old.replaceWith(button);
+  return button;
+ });
+ const wrap=n=>(n+cards.length)%cards.length;
+ const position=i=>i===active?1:i===wrap(active-1)?0:2;
+ const animations=new Map();
+ function update(){
+  cards.forEach((card,i)=>{
+   const selected=i===active;
+   card.classList.toggle('main-screen',selected);
+   card.classList.toggle('side-screen',!selected);
+   card.style.order=String(position(i));
+   card.tabIndex=selected?0:-1;
+   card.setAttribute('aria-pressed',String(selected));
+  });
+ }
+ deck.setAttribute('role','group');
+ deck.setAttribute('aria-label',thai?'ภาพตัวอย่าง CAMPANION ใช้ปุ่มลูกศรซ้ายและขวาเพื่อเลือก':'CAMPANION interface previews. Use left and right arrow keys to select.');
+ deck.classList.add('is-coverflow');
+ update();
+ function cancelAnimations(){
+  animations.forEach(a=>a.cancel());animations.clear();
+ }
+ function select(next,keyboard=false){
+  next=wrap(next);
+  if(next===active){if(keyboard)cards[next].focus({preventScroll:true});return}
+  const motion=!reduce.matches&&typeof cards[0].animate==='function';
+  // Sample the currently rendered rectangles before cancelling animations.
+  // Repeated clicks remain continuous rather than jumping to stale positions.
+  const before=motion?cards.map((card,i)=>({rect:card.getBoundingClientRect(),opacity:Number(getComputedStyle(card).opacity),slot:position(i)})):null;
+  cancelAnimations();
+  active=next;update();
+  if(motion){
+   cards.forEach((card,i)=>{
+    const a=before[i],b=card.getBoundingClientRect(),from=a.rect;
+    if(!b.width||!b.height||!from.width||!from.height)return;
+    const dx=from.left-b.left,dy=from.top-b.top,sx=from.width/b.width,sy=from.height/b.height;
+    const endOpacity=Number(getComputedStyle(card).opacity);
+    const start='translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')';
+    let frames=[{transform:start,opacity:a.opacity},{transform:'none',opacity:endOpacity}];
+    // For a cyclical wrap, exit and re-enter at the opposing edge while
+    // invisible. A background card never sweeps over the featured screen.
+    const slot=position(i);
+    if(Math.abs(a.slot-slot)===2){
+     const exit=a.slot===0?-22:22,enter=slot===0?-22:22;
+     frames=[{transform:start,opacity:a.opacity,offset:0},
+      {transform:'translate('+(dx+exit)+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0,offset:.38},
+      {transform:'translate('+enter+'px,0)',opacity:0,offset:.42},
+      {transform:'none',opacity:endOpacity,offset:1}];
+    }
+    const animation=card.animate(frames,{duration:420,easing:'cubic-bezier(.22,.8,.3,1)'});
+    animations.set(card,animation);
+    animation.onfinish=()=>{if(animations.get(card)===animation)animations.delete(card)};
+   });
+  }
+  if(keyboard)cards[active].focus({preventScroll:true});
+ }
+ let gesture=null,suppressUntil=0;
+ cards.forEach((card,i)=>card.addEventListener('click',e=>{
+  if(performance.now()<suppressUntil){e.preventDefault();return}
+  select(i,e.detail===0);
+ }));
+ deck.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='Home'&&e.key!=='End')return;
+  e.preventDefault();
+  select(e.key==='Home'?0:e.key==='End'?cards.length-1:active+(e.key==='ArrowRight'?1:-1),true);
+ });
+ // Native vertical scrolling remains available. Only horizontal touch/pen
+ // swipes that clearly pass the threshold rotate the exhibit.
+ deck.addEventListener('pointerdown',e=>{
+  if(e.isPrimary===false||(e.pointerType!=='touch'&&e.pointerType!=='pen'))return;
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+ },{passive:true});
+ deck.addEventListener('pointerup',e=>{
+  if(!gesture||gesture.id!==e.pointerId)return;
+  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
+  if(Math.abs(dx)<32||Math.abs(dx)<Math.abs(dy)*1.35)return;
+  suppressUntil=performance.now()+400;
+  select(active+(dx<0?1:-1));
+ },{passive:true});
+ deck.addEventListener('pointercancel',()=>{gesture=null},{passive:true});
+ reduce.addEventListener?.('change',()=>{if(reduce.matches)cancelAnimations()});
+ window.addEventListener('resize',cancelAnimations,{passive:true});
 })();

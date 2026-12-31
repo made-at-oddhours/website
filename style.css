@@ -1193,3 +1193,57 @@ body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
  background:color-mix(in srgb,var(--ink) 7%,transparent);
  color:var(--sunset-text);
 }
+
+/* ODD HOURS — Charcoal route console and unified daylight Sunset marks.
+   All existing dark colors and the 11px crosshair remain unchanged. */
+:root[data-theme=light]{
+ --sunset-mark:#FF793E;
+ --sunset-monitor:var(--sunset-mark);
+}
+:root[data-theme=light] .case-page .case-heading .case-index{border-left-color:var(--sunset-mark)}
+:root[data-theme=light] .case-page .case-heading h1 .hero-dot{color:var(--sunset-mark)}
+:root[data-theme=light] .terminal-dot{background:var(--sunset-mark)}
+html[data-theme=light] #routeCurtain,
+html[data-theme=light][data-route-tone] #routeCurtain,
+html[data-theme=light][data-route-tone] #routeCurtain .route-name,
+html[data-theme=light] #routeCurtain .route-name,
+html[data-theme=light] #routeCurtain .route-caret{color:#33352F}
+
+/* The three real screenshots keep their original exhibit positions, size
+   hierarchy and crop. Only the selected card rotates to the middle.
+   The camp image, cover plate, and separate gallery are not involved. */
+.case-page .case-cover .project-screens.is-coverflow{
+ min-width:0;isolation:isolate;touch-action:pan-y;user-select:none;
+}
+.case-page .case-cover .project-screens.is-coverflow .screen{
+ display:block;padding:0;text-align:left;position:relative;
+ transform-origin:0 0;flex:0 0 auto;
+ -webkit-user-drag:none;
+}
+.case-page .case-cover .project-screens.is-coverflow .screen img{
+ display:block;width:100%;height:auto;pointer-events:none;
+ -webkit-user-drag:none;user-select:none;
+}
+.case-page .case-cover .project-screens.is-coverflow .side-screen{
+ opacity:.81;z-index:1;
+}
+.case-page .case-cover .project-screens.is-coverflow .main-screen{
+ opacity:1;z-index:2;
+}
+@media(hover:hover) and (pointer:fine){
+ .case-page .case-cover .project-screens.is-coverflow .side-screen:hover{
+  opacity:.95;border-color:var(--case-accent)!important;
+ }
+}
+.case-page .case-cover .project-screens.is-coverflow .screen:focus-visible{
+ outline:1px solid var(--case-accent);outline-offset:3px;
+}
+@media(max-width:750px){
+ .case-page .case-cover .project-screens.is-coverflow{gap:5px;padding-inline:10px 4px}
+ .case-page .case-cover .project-screens.is-coverflow .side-screen{width:26%;margin-top:12px}
+ .case-page .case-cover .project-screens.is-coverflow .main-screen{width:40%;margin-top:0}
+}
+@media(max-width:400px){
+ .case-page .case-cover .project-screens.is-coverflow .side-screen{display:block;width:20%}
+ .case-page .case-cover .project-screens.is-coverflow .main-screen{width:52%}
+}

@@ -36,19 +36,16 @@
   const entryLabels=[welcome.querySelector('.welcome-top'),welcome.querySelector('.welcome-bottom'),document.getElementById('entryButton')];
   const entryCenter=welcome.querySelector('.entry-center');
   const entryButton=document.getElementById('entryButton'),skipEntry=document.getElementById('skipEntry');
-  const manualHint=welcome.querySelector('.welcome-bottom > span');
-  if(manualHint)manualHint.classList.add('entry-manual');
-  const introText=(en,th)=>root.lang==='th'?th:en;
   let touchInteraction=false;
   const touchEntry=()=>touchInteraction||matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&innerWidth<=900);
   let holdTimer=0,holdPointer=null,holdOrigin=null,mobileEntering=false,mobileFallback=0,mobileStart=0;
   const MOBILE_HOLD_MS=520,MOBILE_TRAVEL_MS=1580;
   function updateEntryText(){
-    const touch=touchEntry(),hint=touch?introText('Tap to enter the studio','แตะเพื่อเข้าสู่สตูดิโอ'):introText('Click to enter the studio','คลิกเพื่อเข้าสู่สตูดิโอ');
+    const touch=touchEntry(),armed=welcome.classList.contains('is-armed');
+    const hint=window.oddTranslate(touch?'Hold the screen to enter':armed?'Scroll to enter':'Click the screen, then scroll');
     entryHint.textContent=hint;
     entryButton.setAttribute('aria-label',hint);
-    screenEnter.setAttribute('aria-label',touch?window.oddTranslate('Hold the screen to enter'):hint);
-    if(manualHint)manualHint.textContent=touch?introText('Hold the screen to enter','แตะค้างที่จอเพื่อเข้า'):introText('Scroll to control manually','เลื่อนเพื่อควบคุมเอง');
+    screenEnter.setAttribute('aria-label',hint);
     skipEntry.setAttribute('aria-label',window.oddTranslate('Skip intro'));
   }
   function useTouchEntrance(){
@@ -114,8 +111,9 @@
     updateEntryText();
     welcome.focus({preventScroll:true});
   }
-  // Click, caption tap, keyboard activation, or the original touch hold
-  // share the existing zoom/tunnel/reveal. Native wheel remains reversible.
+  // Skip intro and the original touch hold share the existing timed
+  // zoom/tunnel/reveal. The desktop screen and caption still arm the
+  // original reversible wheel-controlled entrance.
   function startTimedEntry(touch=false){
     if(welcome.hidden||mobileEntering)return;
     cancelHold();if(touch)useTouchEntrance();
@@ -150,7 +148,7 @@
     if(id!==holdPointer||!holdOrigin)return;
     if(Math.hypot(x-holdOrigin.x,y-holdOrigin.y)>26)cancelHold();
   }
-  for(const target of [entryArt]){
+  for(const target of [entryArt,entryButton]){
     if('PointerEvent' in window){
       target.addEventListener('pointerdown',beginHold,{passive:false});
       target.addEventListener('pointermove',e=>moveHold(e.pointerId,e.clientX,e.clientY),{passive:true});
@@ -171,18 +169,18 @@
   for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{if(e.pointerId===holdPointer)cancelHold()},{passive:true});
   window.addEventListener('blur',cancelHold);
   function entryClick(e){
-    // Desktop screen click and explicit primary caption always enter directly.
-    // Keep the original hold-to-charge gesture on the mobile illustration.
-    const touch=touchEntry();
-    if(!touch||e.currentTarget===entryButton||e.detail===0)startTimedEntry(touch);
+    // Desktop activates the CRT, but the visitor controls travel by scrolling.
+    if(!touchEntry()){arm();return}
+    // Keep the original touch hold, plus assistive/keyboard activation.
+    if(e.detail===0)startMobileEntry();
   }
   screenEnter.addEventListener('click',entryClick);
   entryButton.addEventListener('click',entryClick);
-  document.getElementById('skipEntry').addEventListener('click',finish);
+  skipEntry.addEventListener('click',()=>startTimedEntry(touchEntry()));
   document.addEventListener('keydown',e=>{
     if(welcome.hidden)return;
     if(e.key==='Escape'){e.preventDefault();finish();return}
-    if(!e.target.closest?.('button')&&(e.key==='Enter'||touchEntry()&&e.key===' ')){e.preventDefault();startTimedEntry(touchEntry());return}
+    if(!e.target.closest?.('button')&&(e.key==='Enter'||touchEntry()&&e.key===' ')){e.preventDefault();if(touchEntry())startMobileEntry();else arm();return}
     // Keyboard works just as native touch/wheel scrolling does.
     if(!e.target.closest?.('button')&&['ArrowDown','ArrowUp','PageDown','PageUp',' ','End','Home'].includes(e.key)){
       const max=welcome.scrollHeight-welcome.clientHeight;
@@ -199,7 +197,7 @@
     if(reduce.matches&&entryTarget>0){finish();return}
     if(entryTarget>.005&&!welcome.classList.contains('is-armed')){
       welcome.classList.add('is-armed');screenEnter.setAttribute('aria-pressed','true');
-      copyDesk();
+      copyDesk();updateEntryText();
     }
     entryDirty=true;schedule()
   },{passive:true});
