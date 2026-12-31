@@ -42,7 +42,7 @@
   if(state!=='playing'&&state!=='starting')return;
   let data;
   if(analyser&&state==='playing'){analyser.getByteTimeDomainData(waveData);data=waveData}
-  wave.fillStyle=light?'#a85b35':'#dfaa7c';
+  wave.fillStyle=light?'#E84908':'#dfaa7c';
   for(let x=0;x<w;x+=2){
    let v=state==='starting'?Math.random()*2-1:data?(data[Math.floor(x/w*data.length)]-128)/128:0;
    const amp=Math.min(h-2,Math.max(1,Math.round(Math.abs(v)*(state==='starting'?14:58))));
