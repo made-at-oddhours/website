@@ -1111,3 +1111,85 @@ body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--accent)}
  color:#AD3910!important;
  border-left-color:#DD7141;
 }
+
+/* Sunset Glass / Twilight Camp — daylight refinements only.
+   Keep the original cursor, dark artwork, light CRT and project geometry. */
+:root[data-theme=light]{
+ --sunset-glass:linear-gradient(180deg,#C9C2C9 0%,#D8CDCA 52%,#E8D3C1 100%);
+ --sunset-signal:#D94821;
+ --sunset-monitor:#FF7849;
+ --sunset-text:#A83D24;
+}
+:root[data-theme=light] #work .project-visual{background:var(--sunset-glass)}
+:root[data-theme=light] .case-page .case-cover{background:var(--sunset-glass)!important}
+:root[data-theme=light] #work .project-visual::before,
+:root[data-theme=light] .case-page .case-cover::before{
+ background:radial-gradient(circle,#71636022 .75px,transparent .75px) 0 0/16px 16px;
+ opacity:.58;
+}
+:root[data-theme=light] .terminal-stage .terminal-underline,
+:root[data-theme=light] .studio-note,
+:root[data-theme=light] .terminal-run:hover,
+:root[data-theme=light] body:not(.case-page) :is(.signal-hint,.art-toggle-hint){color:var(--sunset-text)}
+:root[data-theme=light] .terminal-dot{background:var(--sunset-signal)}
+:root[data-theme=light] .case-page .case-heading .case-index{
+ color:var(--sunset-text)!important;
+ border-left-color:var(--sunset-signal);
+}
+/* The focus highlight belongs to the existing monitor, not the corner +. */
+:root[data-theme=light] .welcome-stage :is(.screen-enter:hover,.screen-enter:focus-visible),
+:root[data-theme=light] .welcome-stage:is(.is-armed,.is-holding) .screen-enter{
+ outline-color:var(--sunset-monitor);
+}
+/* Entry UI (both themes): one primary action, quiet manual route and a
+   deliberately visible, evenly spaced skip control, aligned to the footer. */
+.welcome-stage .entry-caption{
+ min-height:44px;
+ padding:10px 12px;
+ gap:8px;
+ font-size:13px;
+ font-weight:600;
+ line-height:1.45;
+ color:var(--ink);
+}
+.welcome-stage .entry-dot{
+ width:11px;height:11px;flex:0 0 11px;
+ background:transparent;
+ clip-path:none;
+ color:var(--accent);
+ background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);
+ background-size:1px 11px,11px 1px;
+ background-position:center;
+ background-repeat:no-repeat;
+}
+:root[data-theme=light] .welcome-stage .entry-dot{color:var(--sunset-signal)}
+.welcome-stage .welcome-bottom{gap:16px}
+.welcome-stage .welcome-bottom .entry-manual{
+ font-size:11px;line-height:1.45;letter-spacing:.015em;color:var(--muted);
+}
+.welcome-stage #skipEntry{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:44px;min-width:108px;padding:10px 13px;
+ border:1px solid var(--line);border-radius:0;
+ color:var(--ink);background:transparent;
+ font-size:12px;font-weight:500;line-height:1.25;
+ letter-spacing:.015em;white-space:nowrap;text-decoration:none;
+ flex:0 0 auto;
+}
+.welcome-stage #skipEntry::after{content:"\2192";font-size:13px;line-height:1}
+.welcome-stage #skipEntry:hover,.welcome-stage #skipEntry:focus-visible{
+ border-color:var(--ink);text-decoration:none;background:transparent;
+}
+.welcome-stage #skipEntry:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.welcome-stage.is-mobile-entering .entry-art,.welcome-stage.is-mobile-entering .entry-caption{pointer-events:none}
+@media(max-width:600px){
+ .welcome-stage .entry-caption{font-size:12px;padding-inline:8px}
+ .welcome-stage .welcome-bottom .entry-manual{font-size:10px;max-width:55%}
+ .welcome-stage #skipEntry{font-size:11px;min-width:102px;padding-inline:11px}
+}
+/* Day presses are a shallow tonal shift, not an inverted black flash. */
+:root[data-theme=light] .oh-touch-pressed{filter:brightness(.96)!important}
+:root[data-theme=light] .studio-terminal.terminal-enter .terminal-run{
+ background:color-mix(in srgb,var(--ink) 7%,transparent);
+ color:var(--sunset-text);
+}

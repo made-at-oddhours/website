@@ -54,6 +54,57 @@ function welcome163Paint(ctx,background,atlas,ms,animated=true,fire=null){
  // Small discrete extra highlight in the bright fire core.
  if(Math.floor(ms/160)%3!==0){ctx.fillStyle='#ffe4a0';ctx.fillRect(211,179,2,4)}
 }
+// Cached daylight palette for the ORIGINAL pixels. No CSS filter on the dog,
+// no new artwork, no per-frame pixel processing. The opaque fire atlas uses
+// the same world-space Y palette so its rectangular frames never show a seam.
+function twilightPlate(image,worldY=0){
+ const plate=document.createElement('canvas');plate.width=image.width;plate.height=image.height;
+ const ctx=plate.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+ const pixels=ctx.getImageData(0,0,plate.width,plate.height),d=pixels.data;
+ const cap=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),mix=(a,b,t)=>a+(b-a)*t;
+ // Select the connected sky, not similarly coloured mountain highlights.
+ const width=plate.width,height=plate.height,skyMask=new Uint8Array(width*height);
+ if(worldY===0){
+  const queue=new Int32Array(width*height);let read=0,write=0;
+  const visit=index=>{
+   if(skyMask[index]||Math.floor(index/width)>=127)return;
+   const k=index*4,r=d[k],g=d[k+1],b=d[k+2];
+   if(r<35||b-g<22||b-r<29)return;
+   skyMask[index]=1;queue[write++]=index;
+  };
+  for(let index=0;index<width*Math.min(50,height);index++)visit(index);
+  while(read<write){
+   const index=queue[read++],x=index%width,y=Math.floor(index/width);
+   if(x>0)visit(index-1);if(x+1<width)visit(index+1);
+   if(y>0)visit(index-width);if(y+1<height)visit(index+width);
+  }
+ }
+ for(let i=0;i<d.length;i+=4){
+  const r=d[i],g=d[i+1],b=d[i+2],y=Math.floor(i/4/plate.width)+worldY;
+  // Warm fire, lantern, moon, wood and scarf stay exactly as authored.
+  if(r>g*1.045&&r>b*1.09)continue;
+  let out;
+  const sky=skyMask[i/4]?1:0;
+  if(y<127&&sky>.02){
+   const t=cap(Math.floor(y/4)*4/111),a=t<.48?t/.48:(t-.48)/.52;
+   const hi=t<.48?[120,112,144]:[184,139,160],lo=t<.48?[184,139,160]:[231,178,145];
+   const color=hi.map((v,k)=>mix(v,lo[k],a));
+   // Retain the original tonal detail while changing the sky illumination.
+   const detail=(b-83)*.24;
+   out=[mix(r+12,color[0]+detail,sky),mix(g+9,color[1]+detail,sky),mix(b+9,color[2]+detail,sky)];
+  }else if(b-g>10&&b-r>15){
+   const light=cap((b-34)/52),rise=1-cap((y-100)/118);
+   out=[r+8+rise*light*57,g+7+rise*light*25,b+5+rise*light*10];
+  }else if(g>r*1.03&&g>=b*.93){
+   // Understory and tent retain their green-grey identity.
+   out=[r+12,g+8,b+4];
+  }else{
+   out=[r+8,g+5,b+3];
+  }
+  d[i]=cap(Math.round(out[0]),0,255);d[i+1]=cap(Math.round(out[1]),0,255);d[i+2]=cap(Math.round(out[2]),0,255);
+ }
+ ctx.putImageData(pixels,0,0);return plate;
+}
 const canvas=document.getElementById('campScene'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 if(canvas){
  const ctx=canvas.getContext('2d',{alpha:false}),fallback=canvas.previousElementSibling;
@@ -61,10 +112,19 @@ if(canvas){
  Promise.all([load('welcome163-background.webp'),load('welcome163-dog.webp'),load('welcome217-fire.webp').catch(()=>null)]).then(([bg,atlas,fire])=>{
   if(!ctx||atlas.width!==960||atlas.height!==96)return;
   let visible=false,timer=0,last=0,elapsed=0;
+  const light=()=>document.documentElement.dataset.theme==='light';
+  let duskBg=null,duskFire=null;
+  function paint(ms,animated){
+   if(light()&&!duskBg){
+    try{duskBg=twilightPlate(bg);duskFire=fire?twilightPlate(fire,welcome217Fire.y):null}catch{duskBg=bg;duskFire=fire}
+   }
+   welcome163Paint(ctx,light()?duskBg:bg,atlas,ms,animated,light()?duskFire:fire);
+  }
   const allowed=()=>visible&&!document.hidden&&!reduce.matches;
-  function tick(){timer=0;if(!allowed()){last=0;return}const now=performance.now();if(last)elapsed+=Math.min(120,now-last);last=now;welcome163Paint(ctx,bg,atlas,elapsed,true,fire);timer=setTimeout(tick,Math.max(0,1000/12-(performance.now()-now)))}
+  function tick(){timer=0;if(!allowed()){last=0;return}const now=performance.now();if(last)elapsed+=Math.min(120,now-last);last=now;paint(elapsed,true);timer=setTimeout(tick,Math.max(0,1000/12-(performance.now()-now)))}
   function sync(){if(allowed()){if(!timer){last=0;timer=setTimeout(tick,0)}}else{clearTimeout(timer);timer=0;last=0}}
-  welcome163Paint(ctx,bg,atlas,0,false,fire);canvas.hidden=false;fallback.hidden=true;
+  paint(0,false);canvas.hidden=false;fallback.hidden=true;
+  new MutationObserver(()=>paint(elapsed,!reduce.matches)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if('IntersectionObserver'in window){new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(canvas)}else{visible=true;sync()}
   document.addEventListener('visibilitychange',sync);reduce.addEventListener?.('change',sync);
  }).catch(()=>{/* Retain original static artwork if an asset cannot load. */});
