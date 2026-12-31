@@ -15,7 +15,7 @@
     if(w<10||h<10)return;
     const unit=w<430?5:7,cols=Math.ceil(w/unit),rows=Math.ceil(h/unit);
     const src=document.createElement('canvas');src.width=cols;src.height=rows;
-    const light=document.documentElement.dataset.theme==='light';const s=src.getContext('2d',{willReadFrequently:true});s.fillStyle=light?'#d8bfc3':'#242424';s.fillRect(0,0,cols,rows);
+    const light=document.documentElement.dataset.theme==='light',stone=light&&mouse.matches;const s=src.getContext('2d',{willReadFrequently:true});s.fillStyle=light?'#d8bfc3':'#242424';s.fillRect(0,0,cols,rows);
     for(const img of images){
       const box=img.getBoundingClientRect(),x=(box.left-bounds.left)/unit,y=(box.top-bounds.top)/unit;
       const iw=box.width/unit,ih=box.height/unit;
@@ -24,14 +24,17 @@
     }
     let data;try{data=s.getImageData(0,0,cols,rows).data}catch{return}
     canvas.width=encoded.width=w;canvas.height=encoded.height=h;
-    if(light){const g=ectx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c3b6c5');g.addColorStop(.34,'#d4b8be');g.addColorStop(.68,'#e3c1b6');g.addColorStop(1,'#edcdb1');ectx.fillStyle=g}else ectx.fillStyle='#202020';ectx.fillRect(0,0,w,h);
+    // Fine-pointer daylight starts in neutral Stone; the existing aperture
+    // reveals the original Sunset background only on hover/focus.
+    // Coarse-pointer devices retain the original Sunset plate.
+    if(light){const g=ectx.createLinearGradient(0,0,0,h);if(stone){g.addColorStop(0,'#C1BFB8');g.addColorStop(.52,'#D2CFC7');g.addColorStop(1,'#DFDCD3')}else{g.addColorStop(0,'#c3b6c5');g.addColorStop(.34,'#d4b8be');g.addColorStop(.68,'#e3c1b6');g.addColorStop(1,'#edcdb1')}ectx.fillStyle=g}else ectx.fillStyle='#202020';ectx.fillRect(0,0,w,h);
     ectx.textAlign='center';ectx.textBaseline='middle';ectx.font=(unit+1)+'px ui-monospace,Consolas,monospace';
     const alphabet=' .:;-=+*#%@';const base=31;
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
       const idx=4*(y*cols+x),l=data[idx]*.2126+data[idx+1]*.7152+data[idx+2]*.0722;
       const n=light?clamp((211-l)/175):clamp((l-18)/105),mark=alphabet[Math.min(alphabet.length-1,Math.round(n*(alphabet.length-1)))];
       const d=clamp(.09+n*.83+(Math.sin(x*13.7+y*23.1)>.97?.08:0));
-      const color=Math.round(base+(218-base)*d);ectx.fillStyle=light?'rgba(62,46,52,'+(.12+d*.64)+')':'rgb('+color+','+color+','+Math.max(0,color-7)+')';
+      const color=Math.round(base+(218-base)*d);ectx.fillStyle=light?(stone?'rgba(65,66,60,':'rgba(62,46,52,')+(.12+d*.64)+')':'rgb('+color+','+color+','+Math.max(0,color-7)+')';
       ectx.fillText(mark===' '?'.':mark,x*unit+unit*.5,y*unit+unit*.5)
     }
     project.classList.add('ascii-ready');paint(amount)
@@ -90,6 +93,7 @@
     }
   },true);
   document.addEventListener('pointerdown',e=>{if(!project.contains(e.target)&&!mouse.matches)toggle(false)},{passive:true});
+  mouse.addEventListener?.('change',schedule);
   reduce.addEventListener?.('change',()=>{if(reduce.matches){cancelAnimationFrame(frame);frame=0;amount=target;paint(amount)}});
   new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   plate()

@@ -1247,3 +1247,50 @@ html[data-theme=light] #routeCurtain .route-caret{color:#33352F}
  .case-page .case-cover .project-screens.is-coverflow .side-screen{display:block;width:20%}
  .case-page .case-cover .project-screens.is-coverflow .main-screen{width:52%}
 }
+
+/* Color through interaction — quiet editorial surfaces in daylight.
+   Keep color inside the artwork and retain the original night palette. */
+:root[data-theme=light]{
+ --stone-preview:linear-gradient(180deg,#C1BFB8 0%,#D2CFC7 52%,#DFDCD3 100%);
+ --editorial-charcoal:#33352F;
+}
+:root[data-theme=light] .case-page .case-heading .case-index{
+ color:var(--editorial-charcoal)!important;
+ border-left-color:var(--editorial-charcoal);
+}
+:root[data-theme=light] .case-page .case-heading h1 .hero-dot{
+ color:inherit;
+}
+:root[data-theme=light] :is(body:not(.case-page),body.case-page) :is(.signal-hint,.art-toggle-hint){
+ color:var(--editorial-charcoal);
+}
+/* Same interaction as the dark showcase: desktop daylight stays Stone
+   until hover/focus reveals the original Sunset. Studio power is independent.
+   On touch devices the old Sunset plate and tap interaction are unchanged. */
+@media(hover:hover) and (pointer:fine){
+ :root[data-theme=light] #work .project-visual:not(.ascii-ready):not(:hover):not(:focus-visible){
+  background:var(--stone-preview);
+ }
+ :root[data-theme=light] #work .project-visual:not(.ascii-ready):not(:hover):not(:focus-visible) .project-screens{
+  filter:grayscale(1);
+ }
+ :root[data-theme=light] #work .project-visual:not(.ascii-ready):not(:hover):not(:focus-visible)::before{
+  filter:grayscale(1);
+ }
+ :root[data-theme=light] #work .project-visual:not(.is-revealed):not(:hover):not(:focus-visible) :is(#projectFireflies,.project-campfire){
+  filter:grayscale(1);
+ }
+}
+/* Match the existing theme button's soft fill and fine focus outline.
+   No size or alignment changes to the skip button or entrance. */
+:root[data-theme=light] .welcome-stage #skipEntry{border-color:var(--control-line)}
+.welcome-stage #skipEntry:hover,.welcome-stage #skipEntry:focus-visible{
+ background:var(--soft);
+ color:var(--ink);
+ border-color:var(--line);
+ outline:1px solid var(--focus);
+ outline-offset:3px;
+}
+:root[data-theme=light] .welcome-stage #skipEntry:is(:hover,:focus-visible){
+ border-color:var(--control-line);
+}
